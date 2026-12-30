@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .pl .lot{fill:none;stroke:var(--line);stroke-width:3}.pl .hs{fill:rgba(244,241,234,.86)}.pl .wt{fill:#8fb0b3}.pl .pg{fill:rgba(244,241,234,.3)}
 .me circle{fill:var(--gold);stroke:var(--ink);stroke-width:1.5}.me path{fill:var(--gold);opacity:.42}
 #info{left:14px;bottom:calc(98px + var(--sb));width:max-content;min-width:176px;max-width:min(262px,calc(100% - 98px));padding:12px 16px 13px;border-radius:14px;background:var(--dim);pointer-events:none;transition:opacity .22s var(--out),transform .3s var(--out),visibility 0s .22s}
-#info h2{margin:0;font-size:15px;line-height:1.3;font-weight:600;color:var(--gold)}#info p{margin:2px 0 0;display:flex;align-items:baseline;gap:9px;white-space:nowrap}#info p b{font-size:27px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}#info p span{font-size:14px;color:rgba(244,241,234,.8)}
+#info h2{margin:0;font-size:15px;line-height:1.3;font-weight:600;color:var(--gold)}#info p{margin:2px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;white-space:nowrap}#info p b{font-size:27px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}#info p span{font-size:14px;color:rgba(244,241,234,.8)}
 #info div{margin-top:5px;font-size:15px;line-height:1.4;text-wrap:pretty}#info dl{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 12px;font-size:14px;line-height:1.35}#info dl:empty{display:none}#info dt{color:rgba(244,241,234,.74)}#info dd{margin:0;font-variant-numeric:tabular-nums}
 #stage #info:not(.show),#tip.show~#info{opacity:0;visibility:hidden}#stage:not([data-mode=look]) #b360.near~#info{transform:translateY(-66px)}
 #stage[data-mode=look] #info.show{bottom:auto;top:calc(14px + var(--st));transform:none;min-width:0;max-width:calc(100% - 190px)}[data-mode=look] #info :is(dl,div){display:none}[data-mode=look] #info p{flex-wrap:wrap;gap:0 9px}
@@ -89,7 +89,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @media (max-height:560px){#gas{height:170px;bottom:calc(78px + var(--sb))}#gas .fill{height:60px}#b360{bottom:calc(78px + var(--sb))}}
 @media (prefers-reduced-motion:reduce){.ui,#gas.free #knob,#gas.free .fill{transition-duration:.01s}}
 #lang{top:calc(14px + var(--st));left:50%;transform:translateX(-50%);display:flex;padding:3px;border-radius:23px;background:var(--dim)}
-#lang button{height:40px;padding:0 15px;border-radius:20px;font-size:15px;white-space:nowrap}#lang button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600}
+#lang button{height:40px;padding:0 11px;border-radius:20px;display:grid;place-items:center}#lang svg{display:block;width:33px;height:22px;border-radius:4px}#lang button[aria-pressed=true]{background:rgba(244,241,234,.3)}#lang button[aria-pressed=false] svg{opacity:.72}
+#lang p{display:none}#lang div{display:flex;flex:1}
+/* first thing on every visit, while the film loads: choose a language. Then the facts about the house begin and the picker moves up */
+#stage.ask #lang{top:auto;bottom:calc(126px + var(--sb));left:20px;right:20px;transform:none;flex-direction:column;align-items:center;gap:10px;padding:0;background:none}
+.ask #lang p{display:flex;flex-direction:column;align-items:center;margin:0 0 8px;font-size:16px;line-height:1.4;text-shadow:0 1px 10px rgba(20,19,15,.55)}
+.ask #lang div{display:flex;gap:14px}.ask #lang button{flex:none;height:auto;padding:0;border-radius:12px;transition:transform .16s var(--out)}.ask #lang svg,.ask #lang button[aria-pressed=false] svg{width:min(90px,25vw);height:auto;border-radius:12px;opacity:1;box-shadow:0 2px 14px rgba(20,19,15,.35)}.ask #lang button:active{transform:scale(.96)}
+.ask #fact,.ask #enter:not(:disabled){display:none}.ask #enter{height:46px;background:var(--dim);color:var(--paper);min-width:150px;font-size:16px}.ask #enter i{background:rgba(217,193,154,.5)}
 [dir=ltr] :is(#enter i,#bar i){transform-origin:left}
 @media (max-width:480px){[dir=ltr] #figs.four strong{font-size:min(18px,4.4vw)}[dir=ltr] #figs.four div span{font-size:min(13px,3.7vw)}}
 
@@ -98,7 +104,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #stage,#stage[data-mode=orbit]{--pn:clamp(270px,26vw,430px);--m:clamp(18px,2.2vw,28px);--w:calc(var(--pn) - 2*var(--m));width:auto;background:var(--ink)}
 #stage video,#hold{width:calc(100% - var(--pn));inset:0 auto 0 0}
 .shade,[data-mode=orbit] .shade{right:var(--pn);height:150px;background:linear-gradient(transparent,rgba(20,19,15,.4))}[data-mode=orbit] .shade{display:none}
-#lang{left:auto;right:var(--m);width:var(--w);top:var(--m);transform:none;background:rgba(244,241,234,.09)}#lang button{flex:1;padding:0}
+#lang{left:auto;right:var(--m);width:var(--w);top:var(--m);transform:none;background:rgba(244,241,234,.09)}#lang button{flex:1;padding:0}#stage.ask #lang{left:auto;right:var(--m);bottom:150px}.ask #lang p{font-size:17px}.ask #lang svg,.ask #lang button[aria-pressed=false] svg{width:calc((var(--w) - 28px)/3)}
 #fact{left:auto;right:var(--m);width:var(--w);top:calc(var(--m) + 56px);bottom:150px;display:flex;flex-direction:column;justify-content:center;text-align:start;text-shadow:none}
 #fact b{font-size:32px}#fact>span{margin-top:8px;font-size:17px}
 #figs,#figs.four{display:block;margin:28px 0 26px}#figs div,#figs.four div{max-width:none;padding:13px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--line)}#figs div+div{border-inline-start:0}
@@ -130,14 +136,14 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </head>
 <body>
 <div id="road" aria-hidden="true"></div>
-<main id="stage" data-mode="orbit" aria-label="סיור בבית">
+<main id="stage" class="ask" data-mode="orbit" aria-label="סיור בבית">
   <video id="vo" muted playsinline loop preload="auto" poster="i/orbit.webp" tabindex="-1" aria-hidden="true" class="on"></video>
   <video id="vf" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <video id="vq" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <canvas id="hold" aria-hidden="true"></canvas>
   <div class="shade"></div>
 
-  <div id="lang" class="ui m-orbit" role="group" aria-label="בחירת שפה"><button data-l="he" lang="he">עברית</button><button data-l="en" lang="en">English</button><button data-l="fr" lang="fr">Français</button></div>
+  <div id="lang" class="ui m-orbit" role="group" aria-label="בחירת שפה"><p><span lang="he" dir="rtl">בחרו שפה</span><span lang="en">Choose a language</span><span lang="fr">Choisissez la langue</span></p><div><button data-l="he" lang="he" aria-label="עברית"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#0038b8" d="M0 4h60v6H0zM0 30h60v6H0z"/><g fill="none" stroke="#0038b8" stroke-width="1.5"><polygon points="30.00,12.40 36.58,23.80 23.42,23.80"/><polygon points="30.00,27.60 23.42,16.20 36.58,16.20"/></g></svg></button><button data-l="en" lang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg></button><button data-l="fr" lang="fr" aria-label="Français"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#002654" d="M0 0h20v40H0z"/><path fill="#ce1126" d="M40 0h20v40H40z"/></svg></button></div></div>
   <button id="fact" class="ui m-orbit" aria-label="לנתון הבא"><b></b><span></span><div id="figs"></div><div id="dots"></div></button>
   <button id="enter" class="ui m-orbit"><i></i><span id="say">כניסה לסיור</span></button>
 
@@ -163,15 +169,15 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <div id="plan" class="ui" role="dialog" aria-modal="true" aria-label="מפת הבית"><header>מפת הבית<button id="shut">סגירה</button></header><h3>קומה עליונה</h3><svg class="pl"></svg><h3>קומת קרקע</h3><svg class="pl"></svg><h3>חוץ</h3><div id="yard"></div></div><div id="wait" class="ui"></div>
 </main>
 <script src="data.js?v=804bd05a"></script>
-<script src="lang.js?v=2ed49a48"></script>
+<script src="lang.js?v=67bd83e7"></script>
 <script src="plan.js?v=5e1c5414"></script>
 <script>
-/* ---------- language: Hebrew is the source, lang.js holds the other two. A link may end in ?lang=en or ?lang=fr ---------- */
-let lang=(q=>{let m='';try{m=localStorage.lang}catch(_){}return [q,m].find(x=>x==='he'||window.LANG[x])||'he'})(new URLSearchParams(location.search).get('lang'));
+/* ---------- language: Hebrew is the source, lang.js holds the other two. One link for everyone: each visit asks while the film loads ---------- */
+let lang='he',ask=true;
 const UNIT={'מ״ר':'m²','מ׳':'m','ס״מ':'cm','ק״מ':'km'},num=x=>lang==='fr'?x.replace(/,/g,'\u202f').replace(/\./g,','):x;
 function word(s,kind){
   if(lang==='he'||!/[\u0590-\u05ff]/.test(s))return lang==='he'?s:num(s);
-  const z=[],k=s.replace(/(כ-)?(\d[\d.,]*(?: × \d[\d.]*)?)[ \u00a0](מ״ר|מ׳|ס״מ|ק״מ)/g,(_,c,n,u)=>{z.push((c?'~':'')+num(n)+'\u00a0'+UNIT[u]);return '#'}),d=window.LANG[lang];
+  const z=[],k=s.replace(/(כ-)?(\d[\d.,]*(?: × \d[\d.]*)?)[ \u00a0](מ״ר|מ׳|ס״מ|ק״מ)/g,(_,c,n,u)=>{z.push((c?'~':'')+num(n)+'\u00a0'+(lang==='en'&&u==='מ״ר'?'sqm':UNIT[u]));return '#'}),d=window.LANG[lang];
   if(k==='#')return z[0];const m=k.match(/^כ-([\d.,]+)$/);if(m)return '~'+num(m[1]);
   const v=d[(kind||'')+k]||d[k];if(!v){(window.untold=window.untold||new Set()).add(k);return s}return v.replace(/#/g,()=>z.shift())}
 const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),F=$('vf'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
@@ -186,7 +192,7 @@ let film=null,ready=false,said=()=>word('כניסה לסיור');const say=f=>{s
 let hv=!!(D.hevc&&F.canPlayType('video/mp4; codecs="hvc1.1.6.L123.90"'));const files=()=>hv?D.hevc:D.film;
 function loadFilm(){
   if(film)return film;const E=$('enter'),got=files().map(()=>0),sum=files().reduce((a,x)=>a+x[1],0);E.disabled=true;E.classList.remove('full');facts();
-  const show=()=>{const x=Math.min(1,got.reduce((a,b)=>a+b,0)/sum);E.style.setProperty('--p',x);say(()=>word('טוען את הסיור')+' '+Math.round(x*100)+(lang==='fr'?'\u00a0%':'%'))};show();
+  const show=()=>{const x=Math.min(1,got.reduce((a,b)=>a+b,0)/sum);E.style.setProperty('--p',x);say(()=>(ask?'':word('טוען את הסיור')+' ')+Math.round(x*100)+(lang==='fr'?'\u00a0%':'%'))};show();
   film=Promise.all(files().map(([u],i)=>hint(u,n=>{got[i]=n;show()}))).then(async b=>{F.preload='auto';F.src=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));F.load();await new Promise((ok,no)=>{F.addEventListener('loadedmetadata',ok,{once:true});F.addEventListener('error',()=>{if(hv){hv=false;film=null;no('hevc')}else no('film')},{once:true});setTimeout(ok,4000);prime(F)});await park();ready=true;E.disabled=false;E.classList.add('full');say(()=>word('כניסה לסיור'));warm()})
     .catch(e=>{if(e==='hevc')return loadFilm();film=null;E.disabled=false;say(()=>word('הטעינה נעצרה, נסו שוב'));throw e});
   return film}
@@ -203,7 +209,7 @@ function nextFact(){const e=$('fact'),first=factN<0;factN=(factN+1)%D.facts.leng
   setTimeout(()=>{if(mode!=='orbit'||!factT)return;e.children[0].textContent=word(a);e.children[1].textContent=word(b);
     $('figs').classList.toggle('four',f.length>3);$('figs').replaceChildren(...f.map(([v,l])=>{const d=document.createElement('div'),x=document.createElement('strong'),y=document.createElement('span');x.textContent=word(v,f.length>3?'s:':'');y.textContent=word(l);d.append(x,y);return d}));
     $('dots').replaceChildren(...D.facts.map((_,k)=>{const i=document.createElement('i');i.className=k===factN?'on':'';return i}));e.classList.add('show')},first?0:240)}
-function facts(){if(factT)return;factT=setInterval(nextFact,5500);nextFact()}
+function facts(){if(ask||factT)return;factT=setInterval(nextFact,5500);nextFact()}
 $('fact').onclick=()=>{clearInterval(factT);factT=setInterval(nextFact,8000);nextFact()};
 function noFacts(){clearInterval(factT);factT=0;$('fact').classList.remove('show')}
 
@@ -401,15 +407,15 @@ addEventListener('load',()=>{
   let on=false;const go=()=>{if(!on){on=true;loadFilm().catch(()=>{})}};O.addEventListener('canplaythrough',go,{once:true});setTimeout(go,3000)});
 /* every fixed text on the page is collected once in Hebrew, then shown in the chosen language */
 const fixed=[],heb=/[\u0590-\u05ff]/;{const w=document.createTreeWalker(S,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(heb.test(n.data)&&!n.parentNode.closest('#say,#lang,svg,#info,#fact,#tip,#b360'))fixed.push([n,n.data,n.parentNode.closest('#list')?'c:':''])}}
-const names=[S,...S.querySelectorAll('[aria-label]')].filter(e=>heb.test(e.getAttribute('aria-label'))&&!e.closest('svg')).map(e=>[e,e.getAttribute('aria-label')]);
-function speak(l,keep){
-  lang=l;if(keep)try{localStorage.lang=l}catch(_){}
+const names=[S,...S.querySelectorAll('[aria-label]')].filter(e=>heb.test(e.getAttribute('aria-label'))&&!e.closest('svg,[data-l]')).map(e=>[e,e.getAttribute('aria-label')]);
+function speak(l){
+  lang=l;
   const H=document.documentElement;H.lang=l;H.dir=l==='he'?'rtl':'ltr';document.title=word('סיור בבית');
   fixed.forEach(([n,t,k])=>n.data=word(t,k));names.forEach(([e,t])=>e.setAttribute('aria-label',word(t)));$('say').textContent=said();
-  $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!ask&&b.dataset.l===l));
   draw(upS,1,true);draw(gfS,0,true);floor=-1;zone='';delete $('b360').dataset.n;setGas(0);if(factT){factN--;nextFact()}
 }
-$('lang').onclick=e=>{const l=e.target.dataset.l;if(l&&l!==lang)speak(l,true)};speak(lang);
+$('lang').onclick=e=>{const b=e.target.closest('[data-l]'),l=b&&b.dataset.l;if(!l||!ask&&l===lang)return;ask=false;S.classList.remove('ask');speak(l);if(mode==='orbit')facts()};speak(lang);
 requestAnimationFrame(tick);
 </script>
 </body>
