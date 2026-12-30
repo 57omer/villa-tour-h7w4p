@@ -174,11 +174,18 @@ function enter(at){
   if(mode!=='orbit')return;if(!ready)return void loadFilm().then(()=>enter(at)).catch(()=>{});
   noFacts();setMode('dive');prime(F);
   const begin=()=>{cut(F,at+half,220,()=>{drop(O);setMode('tour');place(at);if(at)return;if(!calm)setGas(.51);tip('גללו כדי להתקדם בבית, או קבעו קצב קבוע בידית')})};
-  const end=D.orbit.n/D.fps,left=end-O.currentTime;O.loop=false;
-  if(at||calm||left<=0||O.readyState<2||O.paused)return begin();
-  O.playbackRate=clamp(left/2.2,1,4);const t0=performance.now(),wait=()=>{if(O.currentTime>=end-.05||O.ended||performance.now()-t0>6500){O.playbackRate=1;begin()}else requestAnimationFrame(wait)};wait()
+  // the tour starts where the orbit closes its circle: go there the short way round, forwards or backwards, in about two seconds at most
+  const end=D.orbit.n/D.fps,T=end+D.orbit.gap/D.fps,c=O.currentTime,fwd=c<=end?end-c:end-c+T,back=T-fwd;O.loop=false;
+  if(at||calm||O.readyState<2||O.paused||Math.min(fwd,back)<.05)return begin();
+  const t0=performance.now();
+  if(fwd<=back&&c<=end){
+    O.playbackRate=clamp(fwd/2,1,4);const wait=()=>{if(O.currentTime>=end-.05||O.ended||performance.now()-t0>4500){O.playbackRate=1;begin()}else requestAnimationFrame(wait)};return wait()}
+  O.pause();const ms=clamp(back*260,350,2200);let seen=t0;
+  const turn=ts=>{const p=clamp((ts-t0)/ms,0,1),e=p*p*(3-2*p);let x=c-back*e;if(x<0)x+=T;
+    if(!O.seeking){if(p>=1)return begin();seen=ts;O.currentTime=(Math.floor(x*D.fps)+.5)/D.fps}else if(ts-seen>900)return begin();
+    requestAnimationFrame(turn)};requestAnimationFrame(turn)
 }
-function toOrbit(){keep(null);setGas(0);scrollTo(0,0);lastY=0;src(O,hv?'v/orbit-h.mp4':'v/orbit.mp4');scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>play(O))}
+function toOrbit(){keep(null);setGas(0);scrollTo(0,0);lastY=0;src(O,hv?'v/orbit-h2.mp4':'v/orbit.mp4');scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>play(O))}
 
 /* ---------- pace ---------- */
 const rate=g=>Math.abs(g)<.1?0:Math.sign(g)*(.4+2.1*Math.pow((Math.abs(g)-.1)/.9,1.6));
@@ -259,7 +266,7 @@ addEventListener('load',()=>{
   let back=0;try{back=+sessionStorage.getItem('t')||0}catch(e){}
   if(back>0)return enter(clamp(back,0,END-1));                                   // reloaded in the middle: the same place
   if(calm||saver)return;                                                         // still picture, nothing downloaded until the visitor enters
-  src(O,hv?'v/orbit-h.mp4':'v/orbit.mp4',v=>{if(mode==='orbit')play(v)});addEventListener('pointerdown',()=>{if(mode==='orbit'&&O.paused)play(O)},{once:true});
+  src(O,hv?'v/orbit-h2.mp4':'v/orbit.mp4',v=>{if(mode==='orbit')play(v)});addEventListener('pointerdown',()=>{if(mode==='orbit'&&O.paused)play(O)},{once:true});
   // the orbit comes first, then the film
   let on=false;const go=()=>{if(!on){on=true;loadFilm().catch(()=>{})}};O.addEventListener('canplaythrough',go,{once:true});setTimeout(go,3000)});
 requestAnimationFrame(tick);
