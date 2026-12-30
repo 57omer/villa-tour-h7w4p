@@ -65,11 +65,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .pl .rm{fill:rgba(244,241,234,.17);transition:fill .25s}.pl .rm.on{fill:rgba(217,193,154,.62)}.pl .wl{fill:var(--paper);opacity:.86}.pl .gl{fill:none;stroke:#9fc0c4;stroke-width:1.6}
 .pl .lot{fill:none;stroke:var(--line);stroke-width:3}.pl .hs{fill:rgba(244,241,234,.86)}.pl .wt{fill:#8fb0b3}.pl .pg{fill:rgba(244,241,234,.3)}
 .me circle{fill:var(--gold);stroke:var(--ink);stroke-width:1.5}.me path{fill:var(--gold);opacity:.42}
-#info{left:14px;bottom:calc(98px + var(--sb));width:max-content;min-width:176px;max-width:calc(100% - 98px);padding:12px 16px 13px;border-radius:14px;background:var(--dim);pointer-events:none;transition:opacity .22s var(--out),transform .3s var(--out),visibility 0s .22s}
+#info{left:14px;bottom:calc(98px + var(--sb));width:max-content;min-width:176px;max-width:min(262px,calc(100% - 98px));padding:12px 16px 13px;border-radius:14px;background:var(--dim);pointer-events:none;transition:opacity .22s var(--out),transform .3s var(--out),visibility 0s .22s}
 #info h2{margin:0;font-size:15px;line-height:1.3;font-weight:600;color:var(--gold)}#info p{margin:2px 0 0;display:flex;align-items:baseline;gap:9px;white-space:nowrap}#info p b{font-size:27px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}#info p span{font-size:14px;color:rgba(244,241,234,.8)}
-#info dl{margin:7px 0 0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 12px;font-size:14px;line-height:1.35}#info dt{color:rgba(244,241,234,.74)}#info dd{margin:0;font-variant-numeric:tabular-nums}
+#info div{margin-top:5px;font-size:15px;line-height:1.4;text-wrap:pretty}#info dl{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 12px;font-size:14px;line-height:1.35}#info dt{color:rgba(244,241,234,.74)}#info dd{margin:0;font-variant-numeric:tabular-nums}
 #stage #info:not(.show),#tip.show~#info{opacity:0;visibility:hidden}#stage:not([data-mode=look]) #b360.near~#info{transform:translateY(-66px)}
-#stage[data-mode=look] #info.show{bottom:auto;top:calc(14px + var(--st));transform:none;min-width:0;max-width:calc(100% - 190px)}[data-mode=look] #info dl{display:none}[data-mode=look] #info p{flex-wrap:wrap;gap:0 9px}
+#stage[data-mode=look] #info.show{bottom:auto;top:calc(14px + var(--st));transform:none;min-width:0;max-width:calc(100% - 190px)}[data-mode=look] #info :is(dl,div){display:none}[data-mode=look] #info p{flex-wrap:wrap;gap:0 9px}
 #plan{inset:0;z-index:5;display:flex;flex-direction:column;gap:6px;padding:calc(14px + var(--st)) 16px calc(18px + var(--sb));background:rgba(20,19,15,.97);touch-action:none}#plan.open{opacity:1;visibility:visible;transition-delay:0s}
 #plan header{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:600}#plan header button{height:44px;padding:0 18px;border-radius:22px;background:rgba(244,241,234,.14);font-size:15px;font-weight:400}
 #plan h3{margin:4px 0 0;font-size:14px;font-weight:400;color:rgba(244,241,234,.8)}#plan svg{flex:1 1 0;min-height:0;width:100%}#plan .rm{cursor:pointer;fill:rgba(244,241,234,.13)}#plan .rm.on{fill:rgba(217,193,154,.62)}
@@ -120,11 +120,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   </div>
   <button id="map" class="ui m-tour m-look" aria-label="פתיחת מפת הבית"><svg class="pl" aria-hidden="true"></svg><span></span></button>
   <div id="tip" class="ui" role="status"></div>
-  <section id="info" class="ui m-tour m-look" aria-live="polite"><h2></h2><p><b></b><span></span></p><dl></dl></section>
+  <section id="info" class="ui m-tour m-look" aria-live="polite"><h2></h2><p><b></b><span></span></p><div></div><dl></dl></section>
   <div id="plan" class="ui" role="dialog" aria-modal="true" aria-label="מפת הבית"><header>מפת הבית<button id="shut">סגירה</button></header><h3>קומה עליונה</h3><svg class="pl"></svg><h3>קומת קרקע</h3><svg class="pl"></svg><h3>חוץ</h3><div id="yard"></div></div><div id="wait" class="ui"></div>
 </main>
 <script src="data.js?v=932016c8"></script>
-<script src="plan.js?v=7cf187a0"></script>
+<script src="plan.js?v=b211a7f1"></script>
 <script>
 const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),F=$('vf'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),half=.5/D.fps,END=D.dur-.12,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -147,7 +147,7 @@ function park(){return new Promise(ok=>{if(F.readyState<1)return ok();const go=(
 // the 360 turns follow quietly, one after the other, so they open at once later
 // a whole copy of the orbit in memory for every later return to it (never swapped while it is on screen: an iPhone flashes the first picture)
 let orb=null;const orbU=()=>orb||(hv?'v/orbit-h2.mp4':'v/orbit.mp4');
-async function warm(){if(!orb)orb=await whole(orbU()).catch(()=>null);for(let k=0;k<D.loops.length;k++)await fetchAll(D.loops[k].f||`v/360-${k}.mp4`).catch(()=>{})}
+async function warm(){tidy().catch(()=>{});if(!orb)orb=await whole(orbU()).catch(()=>null);for(let k=0;k<D.loops.length;k++)await fetchAll(D.loops[k].f||`v/360-${k}.mp4`).catch(()=>{})}
 /* details about the house pass the time */
 let factT=0,factN=-1;
 const ltr=x=>x.replace(/[\d.]+(?:[×– ]+[\d.]+)+/g,m=>'\u2066'+m+'\u2069');   // 5.30 × 1.10 keeps its order inside Hebrew
@@ -162,11 +162,18 @@ function noFacts(){clearInterval(factT);factT=0;$('fact').classList.remove('show
 /* ---------- pictures ---------- */
 // jumping inside a film needs a server that answers byte ranges; without it the whole file is fetched first
 let ranged=fetch('v/orbit.mp4',{headers:{Range:'bytes=0-1'}}).then(r=>{const ok=r.status===206;r.body&&r.body.cancel();return ok}).catch(()=>true);
+// the films stay on the device, so a second visit opens at once. A changed film always gets a new file name; names no longer in use are cleared
+const store='caches' in window&&isSecureContext?caches.open('tour').catch(()=>null):Promise.resolve(null);
 async function fetchAll(u,on){
+  const c0=await store,hit=c0&&await c0.match(u).catch(()=>null);
+  if(hit){const b=await hit.blob().catch(()=>null);if(b&&b.size){on&&on(b.size);return new Blob([b],{type:'video/mp4'})}}
   const r=await fetch(u);if(!r.ok)throw u;const rd=r.body.getReader(),c=[];let got=0;
   for(;;){const x=await rd.read();if(x.done)break;c.push(x.value);got+=x.value.length;on&&on(got)}
-  return new Blob(c,{type:'video/mp4'})
+  const b=new Blob(c,{type:'video/mp4'}),len=+r.headers.get('content-length');
+  if(c0&&(!len||len===got))c0.put(u,new Response(b,{headers:{'content-type':'video/mp4','content-length':String(got)}})).catch(()=>{});   // no room on the device: the tour simply loads again next time
+  return b
 }
+async function tidy(){const c=await store;if(!c)return;const now=new Set([...files().map(x=>x[0]),hv?'v/orbit-h2.mp4':'v/orbit.mp4',...D.loops.map((l,k)=>l.f||`v/360-${k}.mp4`)].map(u=>new URL(u,location.href).href));for(const q of await c.keys())if(!now.has(q.url))await c.delete(q)}
 const whole=u=>fetchAll(u).then(b=>URL.createObjectURL(b));
 const src=async(v,u,then)=>{if(v.dataset.u)return;v.dataset.u=u;const s=await ranged?u:await whole(u).catch(()=>u);if(v.dataset.u!==u)return;v.src=s;v.load();then&&then(v)};
 const drop=v=>{delete v.dataset.u;v.removeAttribute('src');v.load()};
@@ -196,8 +203,6 @@ function follow(dt){
   bk=null;scrub+=(target-scrub)*(1-Math.exp(-dt*8.4));if(Math.abs(target-scrub)<.012)scrub=target;
   if(!F.paused)F.pause();paint(Math.round(clamp(scrub,0,END)*D.fps))   // never while a jump is running, then straight to the newest frame
 }
-const keep=t=>{try{t===null?sessionStorage.removeItem('t'):sessionStorage.setItem('t',t.toFixed(2))}catch(e){}};let kept=0;
-
 /* ---------- where we are ---------- */
 const now=()=>shown===F?F.currentTime:shown===Q&&loop?loop.t:0;
 const setMode=m=>{mode=m;S.dataset.mode=m==='go360'?'tour':m;document.documentElement.classList.toggle('scroll',m!=='orbit'&&m!=='dive')};
@@ -219,7 +224,7 @@ function enter(at){
     if(!O.seeking){if(p>=1)return begin();seen=ts;O.currentTime=(Math.floor(x*D.fps)+.5)/D.fps}else if(ts-seen>900)return begin();
     requestAnimationFrame(turn)};requestAnimationFrame(turn)
 }
-function toOrbit(){keep(null);setGas(0);scrollTo(0,0);lastY=0;src(O,orbU());scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>{play(O);park();facts()})}
+function toOrbit(){setGas(0);scrollTo(0,0);lastY=0;src(O,orbU());scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>{play(O);park();facts()})}
 
 /* ---------- pace ---------- */
 const rate=g=>Math.abs(g)<.1?0:Math.sign(g)*(.4+2.1*Math.pow((Math.abs(g)-.1)/.9,1.6));
@@ -276,8 +281,8 @@ function where(){
   let z='';for(const[s,id]of P.zones){if(t<s)break;z=id}
   if(z===zone)return;zone=z;S.querySelectorAll('[data-z]').forEach(e=>e.classList.toggle('on',e.dataset.z===z));
   const e=$('info');e.classList.remove('show');clearTimeout(where.t);if(!z)return;
-  where.t=setTimeout(()=>{const[n,v,sub,rows]=P.info[z],p=e.children[1];e.children[0].textContent=n;p.firstChild.textContent=ltr(v);p.lastChild.textContent=ltr(sub);
-    e.children[2].replaceChildren(...rows.flatMap(([k,w])=>{const a=document.createElement('dt'),c=document.createElement('dd');a.textContent=k;c.textContent=ltr(w);return[a,c]}));e.classList.add('show')},180)
+  where.t=setTimeout(()=>{const[n,v,sub,rows,note]=P.info[z],p=e.children[1];e.children[0].textContent=n;p.firstChild.textContent=ltr(v);p.lastChild.textContent=ltr(sub);
+    e.children[2].textContent=ltr(note);e.children[3].replaceChildren(...rows.flatMap(([k,w])=>{const a=document.createElement('dt'),c=document.createElement('dd');a.textContent=k;c.textContent=ltr(w);return[a,c]}));e.classList.add('show')},180)
 }
 
 /* ---------- every frame ---------- */
@@ -291,7 +296,6 @@ function tick(ts){
     if(!busy){
       if(scrub!==null){follow(dt);if(scrub>=END-.02)return toOrbit()}
       else{const r=rate(gas);if(r>0&&(t>=END||F.ended)||r<0&&t<=.15)return toOrbit();drive(r);if(r&&!busy)place(now())}
-      if(ts-kept>700){kept=ts;keep(t)}
     }
     const l=near(),b=$('b360');b.classList.toggle('near',!!l);if(l&&b.dataset.n!==l.n){b.dataset.n=l.n;b.textContent='כניסה ל־360° '+l.n}b.tabIndex=l?0:-1;const ahead=l||D.loops.find(x=>x.t>t&&x.t-t<18);if(ahead)load360(D.loops.indexOf(ahead));
     let k=0;D.rooms.forEach((x,i)=>{if(t>=(x.h||x.t-1.2))k=i});if(t<D.rooms[0].t-1.2)k=-1;
@@ -330,8 +334,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='o
 addEventListener('pointerdown',()=>[F,Q].forEach(v=>{if(v.src&&v!==shown)prime(v)}),{once:true});
 addEventListener('resize',measure);history.scrollRestoration='manual';measure();
 addEventListener('load',()=>{
-  let back=0;try{back=+sessionStorage.getItem('t')||0}catch(e){}
-  if(back>0)return enter(clamp(back,0,END-1));                                   // reloaded in the middle: the same place
+  // every visit opens on the orbit; only the film files are remembered, never the place
   if(calm||saver)return;                                                         // still picture, nothing downloaded until the visitor enters
   src(O,orbU(),v=>{if(mode==='orbit')play(v)});addEventListener('pointerdown',()=>{if(mode==='orbit'&&O.paused)play(O)},{once:true});
   // the orbit comes first, then the film
