@@ -115,11 +115,15 @@ let hv=!!(D.hevc&&F.canPlayType('video/mp4; codecs="hvc1.1.6.L123.90"'));const f
 function loadFilm(){
   if(film)return film;const E=$('enter'),got=files().map(()=>0),sum=files().reduce((a,x)=>a+x[1],0);E.disabled=true;E.classList.remove('full');facts();
   const show=()=>{const x=Math.min(1,got.reduce((a,b)=>a+b,0)/sum);E.style.setProperty('--p',x);$('say').textContent=`טוען את הסיור ${Math.round(x*100)}%`};show();
-  film=Promise.all(files().map(([u],i)=>hint(u,n=>{got[i]=n;show()}))).then(async b=>{F.preload='auto';F.src=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));F.load();await new Promise((ok,no)=>{F.addEventListener('loadedmetadata',ok,{once:true});F.addEventListener('error',()=>{if(hv){hv=false;film=null;no('hevc')}else no('film')},{once:true});setTimeout(ok,4000);prime(F)});ready=true;E.disabled=false;E.classList.add('full');$('say').textContent='כניסה לסיור';warm()})
+  film=Promise.all(files().map(([u],i)=>hint(u,n=>{got[i]=n;show()}))).then(async b=>{F.preload='auto';F.src=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));F.load();await new Promise((ok,no)=>{F.addEventListener('loadedmetadata',ok,{once:true});F.addEventListener('error',()=>{if(hv){hv=false;film=null;no('hevc')}else no('film')},{once:true});setTimeout(ok,4000);prime(F)});await park();ready=true;E.disabled=false;E.classList.add('full');$('say').textContent='כניסה לסיור';warm()})
     .catch(e=>{if(e==='hevc')return loadFilm();film=null;E.disabled=false;$('say').textContent='הטעינה נעצרה, נסו שוב';throw e});
   return film}
+// the film waits on its first picture: a jump at the very moment of entering can hang in Safari for many seconds
+function park(){return new Promise(ok=>{if(F.readyState<1)return ok();const go=()=>{if(mode!=='orbit')return ok();F.pause();F.addEventListener('seeked',ok,{once:true});F.currentTime=half};setTimeout(go,120);setTimeout(ok,1500)})}
 // the 360 turns follow quietly, one after the other, so they open at once later
-async function warm(){for(let k=0;k<D.loops.length;k++)await fetchAll(D.loops[k].f||`v/360-${k}.mp4`).catch(()=>{})}
+// a whole copy of the orbit in memory for every later return to it (never swapped while it is on screen: an iPhone flashes the first picture)
+let orb=null;const orbU=()=>orb||(hv?'v/orbit-h2.mp4':'v/orbit.mp4');
+async function warm(){if(!orb)orb=await whole(orbU()).catch(()=>null);for(let k=0;k<D.loops.length;k++)await fetchAll(D.loops[k].f||`v/360-${k}.mp4`).catch(()=>{})}
 /* details about the house pass the time */
 let factT=0,factN=-1;
 function facts(){if(factT)return;const e=$('fact'),next=()=>{factN=(factN+1)%D.facts.length;const[a,b]=D.facts[factN];e.classList.remove('show');setTimeout(()=>{e.firstElementChild.textContent=a;e.lastElementChild.textContent=b;e.classList.add('show')},factT?320:0)};next();factT=setInterval(next,5000)}
@@ -146,7 +150,7 @@ function cut(v,t,ms,then){
   const id=++busy;let done=false;freeze();const old=shown;if(old!==v)old.pause();else v.pause();
   const ready=()=>{if(done||id!==busy)return;done=true;v.removeEventListener('seeked',ready);const go=()=>{if(id!==busy)return;[O,F,Q].forEach(u=>u.classList.toggle('on',u===v||v===Q&&u===F));shown=v;busy=0;$('wait').classList.remove('show');requestAnimationFrame(()=>requestAnimationFrame(()=>thaw(ms)));then&&then()};go()};
   // iPhone keeps a video transparent until it has moved: inside 360 the main film stays on underneath, on the very same picture
-  const seek=()=>{if(id!==busy)return;const x=clamp(t,0,(v.duration||1e9)-half);if(Math.abs(v.currentTime-x)<.004&&v.readyState>=2)return ready();v.addEventListener('seeked',ready);v.currentTime=x};
+  const seek=()=>{if(id!==busy)return;const x=clamp(t,0,(v.duration||1e9)-half);if(Math.abs(v.currentTime-x)<.004&&v.readyState>=2&&!v.seeking)return ready();v.addEventListener('seeked',ready);v.currentTime=x;};
   v.readyState>=1?seek():v.addEventListener('loadedmetadata',seek,{once:true});
 }
 [O,F,Q].forEach(v=>{v.muted=true;v.addEventListener('waiting',()=>{if(v===shown)$('wait').classList.add('show')});['playing','seeked','canplay','pause'].forEach(e=>v.addEventListener(e,()=>{if(v===shown)$('wait').classList.remove('show')}))});
@@ -172,7 +176,7 @@ let tipT;function tip(t,ms=5200){const e=$('tip');clearTimeout(tipT);if(t){e.tex
 /* ---------- orbit <-> tour ---------- */
 function enter(at){
   if(mode!=='orbit')return;if(!ready)return void loadFilm().then(()=>enter(at)).catch(()=>{});
-  noFacts();setMode('dive');prime(F);
+  noFacts();setMode('dive');if(!F.played.length)prime(F);
   const begin=()=>{cut(F,at+half,220,()=>{drop(O);setMode('tour');place(at);if(at)return;if(!calm)setGas(.51);tip('גללו כדי להתקדם בבית, או קבעו קצב קבוע בידית')})};
   // the tour starts where the orbit closes its circle: go there the short way round, forwards or backwards, in about two seconds at most
   const end=D.orbit.n/D.fps,T=end+D.orbit.gap/D.fps,c=O.currentTime,fwd=c<=end?end-c:end-c+T,back=T-fwd;O.loop=false;
@@ -185,7 +189,7 @@ function enter(at){
     if(!O.seeking){if(p>=1)return begin();seen=ts;O.currentTime=(Math.floor(x*D.fps)+.5)/D.fps}else if(ts-seen>900)return begin();
     requestAnimationFrame(turn)};requestAnimationFrame(turn)
 }
-function toOrbit(){keep(null);setGas(0);scrollTo(0,0);lastY=0;src(O,hv?'v/orbit-h2.mp4':'v/orbit.mp4');scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>play(O))}
+function toOrbit(){keep(null);setGas(0);scrollTo(0,0);lastY=0;src(O,orbU());scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>{play(O);park()})}
 
 /* ---------- pace ---------- */
 const rate=g=>Math.abs(g)<.1?0:Math.sign(g)*(.4+2.1*Math.pow((Math.abs(g)-.1)/.9,1.6));
@@ -266,7 +270,7 @@ addEventListener('load',()=>{
   let back=0;try{back=+sessionStorage.getItem('t')||0}catch(e){}
   if(back>0)return enter(clamp(back,0,END-1));                                   // reloaded in the middle: the same place
   if(calm||saver)return;                                                         // still picture, nothing downloaded until the visitor enters
-  src(O,hv?'v/orbit-h2.mp4':'v/orbit.mp4',v=>{if(mode==='orbit')play(v)});addEventListener('pointerdown',()=>{if(mode==='orbit'&&O.paused)play(O)},{once:true});
+  src(O,orbU(),v=>{if(mode==='orbit')play(v)});addEventListener('pointerdown',()=>{if(mode==='orbit'&&O.paused)play(O)},{once:true});
   // the orbit comes first, then the film
   let on=false;const go=()=>{if(!on){on=true;loadFilm().catch(()=>{})}};O.addEventListener('canplaythrough',go,{once:true});setTimeout(go,3000)});
 requestAnimationFrame(tick);
