@@ -16,7 +16,7 @@ html,body{margin:0;overscroll-behavior:none;background:var(--ink);color:var(--pa
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #road{height:100vh;height:100lvh}                /* the scroll length: the page is as long as the film, about 1 screen per 4.5 seconds */
-#stage{position:fixed;inset:0;margin:auto;overflow:hidden;touch-action:pan-y;background:var(--ink) url(i/orbit.webp) center/cover}
+#stage{position:fixed;inset:0;margin:auto;overflow:hidden;touch-action:pan-y;background:var(--ink)}#stage[data-mode=orbit]{background:var(--ink) url(i/orbit.webp) center/cover}
 @media (min-aspect-ratio:7/10){#stage{width:calc(100vh*9/16);width:calc(100dvh*9/16)}}
 #stage video,#hold{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 #stage video{visibility:hidden}#stage video.on{visibility:visible}
@@ -100,7 +100,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   </div>
   <div id="tip" class="ui" role="status"></div><div id="wait" class="ui"></div>
 </main>
-<script src="data.js?v=6d4431dd"></script>
+<script src="data.js?v=a7226c35"></script>
 <script>
 const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),F=$('vf'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),half=.5/D.fps,END=D.dur-.12,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -142,7 +142,8 @@ function thaw(ms){H.style.opacity=0;if(ms)H.animate([{opacity:1},{opacity:0}],{d
 function cut(v,t,ms,then){
   painted=-1;if(v.readyState<1)$('wait').classList.add('show');
   const id=++busy;let done=false;freeze();const old=shown;if(old!==v)old.pause();else v.pause();
-  const ready=()=>{if(done||id!==busy)return;done=true;v.removeEventListener('seeked',ready);const go=()=>{if(id!==busy)return;if(old!==v)old.classList.remove('on');v.classList.add('on');shown=v;busy=0;$('wait').classList.remove('show');requestAnimationFrame(()=>requestAnimationFrame(()=>thaw(ms)));then&&then()};go()};
+  const ready=()=>{if(done||id!==busy)return;done=true;v.removeEventListener('seeked',ready);const go=()=>{if(id!==busy)return;[O,F,Q].forEach(u=>u.classList.toggle('on',u===v||v===Q&&u===F));shown=v;busy=0;$('wait').classList.remove('show');requestAnimationFrame(()=>requestAnimationFrame(()=>thaw(ms)));then&&then()};go()};
+  // iPhone keeps a video transparent until it has moved: inside 360 the main film stays on underneath, on the very same picture
   const seek=()=>{if(id!==busy)return;const x=clamp(t,0,(v.duration||1e9)-half);if(Math.abs(v.currentTime-x)<.004&&v.readyState>=2)return ready();v.addEventListener('seeked',ready);v.currentTime=x};
   v.readyState>=1?seek():v.addEventListener('loadedmetadata',seek,{once:true});
 }
@@ -217,7 +218,7 @@ function tick(ts){
       if(ts-kept>700){kept=ts;keep(t)}
     }
     const l=near(),b=$('b360');b.classList.toggle('near',!!l);if(l&&b.dataset.n!==l.n){b.dataset.n=l.n;b.textContent='כניסה ל־360° '+l.n}b.tabIndex=l?0:-1;const ahead=l||D.loops.find(x=>x.t>t&&x.t-t<18);if(ahead)load360(D.loops.indexOf(ahead));
-    let k=0;D.rooms.forEach((x,i)=>{if(t>=x.t-1.2)k=i});if(t<D.rooms[0].t-1.2)k=-1;
+    let k=0;D.rooms.forEach((x,i)=>{if(t>=(x.h||x.t-1.2))k=i});if(t<D.rooms[0].t-1.2)k=-1;
     if(k!==room){room=k;chips.forEach((c,i)=>c.setAttribute('aria-current',i===k));const c=chips[Math.max(0,k)],L=$('list');L.scrollBy({left:c.getBoundingClientRect().left+c.offsetWidth/2-L.getBoundingClientRect().left-L.clientWidth/2,behavior:calm?'auto':'smooth'})}
     $('bar').firstChild.style.transform=`scaleX(${clamp(t/D.dur,0,1)})`
   }else if(mode==='go360'&&!busy){
