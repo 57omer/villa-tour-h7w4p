@@ -100,7 +100,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   </div>
   <div id="tip" class="ui" role="status"></div><div id="wait" class="ui"></div>
 </main>
-<script src="data.js?v=a7226c35"></script>
+<script src="data.js?v=0e75dc2f"></script>
 <script>
 const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),F=$('vf'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),half=.5/D.fps,END=D.dur-.12,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -110,11 +110,13 @@ let mode='orbit',shown=O,busy=0,gas=0,scrub=null,loop=null,loaded=-1,ang=0,want=
    The whole film arrives before the tour opens, so nothing waits inside it. It is stored in pieces: D.film = [[file,bytes],…]. */
 const hint=async(u,on)=>{for(let k=0;;k++)try{return await fetchAll(u,on)}catch(e){if(k>3)throw e;await new Promise(r=>setTimeout(r,1200*(k+1)))}};
 let film=null,ready=false;
+// the same film in HEVC weighs about half; a phone or browser that cannot show it gets the older format
+let hv=!!(D.hevc&&F.canPlayType('video/mp4; codecs="hvc1.1.6.L123.90"'));const files=()=>hv?D.hevc:D.film;
 function loadFilm(){
-  if(film)return film;const E=$('enter'),got=D.film.map(()=>0),sum=D.film.reduce((a,x)=>a+x[1],0);E.disabled=true;E.classList.remove('full');facts();
+  if(film)return film;const E=$('enter'),got=files().map(()=>0),sum=files().reduce((a,x)=>a+x[1],0);E.disabled=true;E.classList.remove('full');facts();
   const show=()=>{const x=Math.min(1,got.reduce((a,b)=>a+b,0)/sum);E.style.setProperty('--p',x);$('say').textContent=`טוען את הסיור ${Math.round(x*100)}%`};show();
-  film=Promise.all(D.film.map(([u],i)=>hint(u,n=>{got[i]=n;show()}))).then(b=>{F.preload='auto';F.src=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));F.load();prime(F);ready=true;E.disabled=false;E.classList.add('full');$('say').textContent='כניסה לסיור';warm()})
-    .catch(e=>{film=null;E.disabled=false;$('say').textContent='הטעינה נעצרה, נסו שוב';throw e});
+  film=Promise.all(files().map(([u],i)=>hint(u,n=>{got[i]=n;show()}))).then(async b=>{F.preload='auto';F.src=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));F.load();await new Promise((ok,no)=>{F.addEventListener('loadedmetadata',ok,{once:true});F.addEventListener('error',()=>{if(hv){hv=false;film=null;no('hevc')}else no('film')},{once:true});setTimeout(ok,4000);prime(F)});ready=true;E.disabled=false;E.classList.add('full');$('say').textContent='כניסה לסיור';warm()})
+    .catch(e=>{if(e==='hevc')return loadFilm();film=null;E.disabled=false;$('say').textContent='הטעינה נעצרה, נסו שוב';throw e});
   return film}
 // the 360 turns follow quietly, one after the other, so they open at once later
 async function warm(){for(let k=0;k<D.loops.length;k++)await fetchAll(`v/360-${k}.mp4`).catch(()=>{})}
@@ -176,7 +178,7 @@ function enter(at){
   if(at||calm||left<=0||O.readyState<2||O.paused)return begin();
   O.playbackRate=clamp(left/2.2,1,4);const t0=performance.now(),wait=()=>{if(O.currentTime>=end-.05||O.ended||performance.now()-t0>6500){O.playbackRate=1;begin()}else requestAnimationFrame(wait)};wait()
 }
-function toOrbit(){keep(null);setGas(0);scrollTo(0,0);lastY=0;src(O,'v/orbit.mp4');scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>play(O))}
+function toOrbit(){keep(null);setGas(0);scrollTo(0,0);lastY=0;src(O,hv?'v/orbit-h.mp4':'v/orbit.mp4');scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>play(O))}
 
 /* ---------- pace ---------- */
 const rate=g=>Math.abs(g)<.1?0:Math.sign(g)*(.4+2.1*Math.pow((Math.abs(g)-.1)/.9,1.6));
@@ -199,7 +201,8 @@ function goTo(t){if(mode!=='tour')return;setGas(0);scrub=null;place(t);cut(F,t+h
 const near=()=>{const t=now();return D.loops.find(l=>t>l.t-4&&t<l.t+2.5)};
 async function load360(k){if(loaded===k)return;loaded=k;const u=`v/360-${k}.mp4`;const s=await whole(u).catch(()=>u);if(loaded!==k)return;if(Q.src.startsWith('blob:'))URL.revokeObjectURL(Q.src);Q.src=s;Q.preload='auto';Q.load();prime(Q)}
 function go360(){const l=near();if(!l||mode!=='tour')return;loop=l;load360(D.loops.indexOf(l));setGas(0);scrub=null;tip('');setMode('go360')}
-function arrive(){ang=want=vel=0;leaving=false;cut(Q,half,180,()=>setMode('look'))}
+/* starts 3 degrees off and settles: that small move is what makes an iPhone draw the 360 film */
+function arrive(){ang=want=vel=0;leaving=false;cut(Q,half,180,()=>{setMode('look');ang=3})}
 function lookTime(a){const l=loop,y=l.yaw,n=y.length-1,T=y[n],d=Math.sign(T);let u=((a*d)%360+360)%360/360;if(!l.mono)return u*l.d;u*=Math.abs(T);let i=0;while(i<n-1&&y[i+1]*d<u)i++;const a0=y[i]*d,a1=y[i+1]*d,t0=i*.2,t1=i===n-1?l.d:(i+1)*.2;return t0+(t1-t0)*clamp((u-a0)/(a1-a0||1),0,1)}
 D.loops.forEach(l=>{const d=Math.sign(l.yaw[l.yaw.length-1]);l.mono=l.yaw.every((v,i,a)=>!i||(v-a[i-1])*d>=0)});
 function exit360(){if(mode!=='look'||leaving)return;leaving=true;vel=0;want=Math.round(ang/360)*360}
@@ -256,7 +259,7 @@ addEventListener('load',()=>{
   let back=0;try{back=+sessionStorage.getItem('t')||0}catch(e){}
   if(back>0)return enter(clamp(back,0,END-1));                                   // reloaded in the middle: the same place
   if(calm||saver)return;                                                         // still picture, nothing downloaded until the visitor enters
-  src(O,'v/orbit.mp4',v=>{if(mode==='orbit')play(v)});addEventListener('pointerdown',()=>{if(mode==='orbit'&&O.paused)play(O)},{once:true});
+  src(O,hv?'v/orbit-h.mp4':'v/orbit.mp4',v=>{if(mode==='orbit')play(v)});addEventListener('pointerdown',()=>{if(mode==='orbit'&&O.paused)play(O)},{once:true});
   // the orbit comes first, then the film
   let on=false;const go=()=>{if(!on){on=true;loadFilm().catch(()=>{})}};O.addEventListener('canplaythrough',go,{once:true});setTimeout(go,3000)});
 requestAnimationFrame(tick);
