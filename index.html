@@ -28,7 +28,12 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 [data-mode=orbit] .m-orbit,[data-mode=tour] .m-tour,[data-mode=look] .m-look{opacity:1;visibility:visible;transition-delay:0s}
 
 #enter{left:50%;bottom:calc(44px + var(--sb));transform:translateX(-50%);height:58px;padding:0 34px;border-radius:29px;background:var(--paper);color:var(--ink);font-size:18px;font-weight:600;white-space:nowrap}
-#enter:disabled{opacity:.86;cursor:default}[data-mode=orbit] #enter:disabled{opacity:.86}
+#enter{overflow:hidden;min-width:226px;font-variant-numeric:tabular-nums}#enter span{position:relative}
+#enter i{position:absolute;inset:0;background:var(--gold);transform-origin:right;transform:scaleX(var(--p,0));transition:transform .3s linear,opacity .4s .2s}#enter.full i{opacity:0}
+#enter:disabled{cursor:default}
+#fact{left:24px;right:24px;bottom:calc(126px + var(--sb));text-align:center;pointer-events:none;text-shadow:0 1px 10px rgba(20,19,15,.55)}
+[data-mode=orbit] #fact:not(.show){opacity:0}#fact b,#fact span{display:block;text-wrap:balance}#fact b{font-size:25px;line-height:1.25;font-weight:600}#fact span{margin-top:6px;font-size:17px;line-height:1.45}
+[data-mode=orbit] .shade{height:420px;background:linear-gradient(transparent,rgba(20,19,15,.5) 45%,rgba(20,19,15,.78))}
 #enter:not(:disabled):active{transform:translateX(-50%) scale(.97)}
 
 #rooms{inset:auto 0 0;padding-bottom:calc(14px + var(--sb))}
@@ -69,11 +74,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <div id="road" aria-hidden="true"></div>
 <main id="stage" data-mode="orbit" aria-label="סיור בבית">
   <video id="vo" muted playsinline loop preload="auto" poster="i/orbit.webp" tabindex="-1" aria-hidden="true" class="on"></video>
+  <video id="vf" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <video id="vq" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <canvas id="hold" aria-hidden="true"></canvas>
   <div class="shade"></div>
 
-  <button id="enter" class="ui m-orbit">כניסה לסיור</button>
+  <div id="fact" class="ui m-orbit"><b></b><span></span></div>
+  <button id="enter" class="ui m-orbit"><i></i><span id="say">כניסה לסיור</span></button>
 
   <div id="credit" class="ui m-orbit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
 
@@ -95,31 +102,38 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </main>
 <script src="data.js"></script>
 <script>
-const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
+const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),F=$('vf'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),half=.5/D.fps,END=D.dur-.12,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let mode='orbit',shown=O,busy=0,gas=0,scrub=null,loop=null,loaded=-1,ang=0,want=0,vel=0,leaving=false,shownRate=0;
 
-/* ---------- the film ----------
-   D.clips = [[file,first second],…]: one take kept in several files, so the tour opens after the first one. F is the clip in use. */
-const V=D.clips.map(()=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.tabIndex=-1;v.setAttribute('aria-hidden','true');Q.before(v);return v});
-let F=V[0];const from=i=>i<D.clips.length?D.clips[i][1]:1e9,pick=t=>{let i=0;while(t>=from(i+1)-.001)i++;return i},clip=()=>V.indexOf(F);
-const load=i=>{if(V[i]){V[i].preload='auto';src(V[i],D.clips[i][0],prime)}};
-/* show film second t, whichever file holds it */
-function cutF(t,ms,then){const i=pick(t);load(i);F=V[i];cut(F,t-from(i),ms,then)}
+/* ---------- loading ----------
+   The whole film arrives before the tour opens, so nothing waits inside it. It is stored in pieces: D.film = [[file,bytes],…]. */
+const hint=async(u,on)=>{for(let k=0;;k++)try{return await fetchAll(u,on)}catch(e){if(k>3)throw e;await new Promise(r=>setTimeout(r,1200*(k+1)))}};
+let film=null,ready=false;
+function loadFilm(){
+  if(film)return film;const E=$('enter'),got=D.film.map(()=>0),sum=D.film.reduce((a,x)=>a+x[1],0);E.disabled=true;E.classList.remove('full');facts();
+  const show=()=>{const x=Math.min(1,got.reduce((a,b)=>a+b,0)/sum);E.style.setProperty('--p',x);$('say').textContent=`טוען את הסיור ${Math.round(x*100)}%`};show();
+  film=Promise.all(D.film.map(([u],i)=>hint(u,n=>{got[i]=n;show()}))).then(b=>{F.preload='auto';F.src=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));F.load();prime(F);ready=true;E.disabled=false;E.classList.add('full');$('say').textContent='כניסה לסיור';warm()})
+    .catch(e=>{film=null;E.disabled=false;$('say').textContent='הטעינה נעצרה, נסו שוב';throw e});
+  return film}
+// the 360 turns follow quietly, one after the other, so they open at once later
+async function warm(){for(let k=0;k<D.loops.length;k++)await fetchAll(`v/360-${k}.mp4`).catch(()=>{})}
+/* details about the house pass the time */
+let factT=0,factN=-1;
+function facts(){if(factT)return;const e=$('fact'),next=()=>{factN=(factN+1)%D.facts.length;const[a,b]=D.facts[factN];e.classList.remove('show');setTimeout(()=>{e.firstElementChild.textContent=a;e.lastElementChild.textContent=b;e.classList.add('show')},factT?320:0)};next();factT=setInterval(next,5000)}
+function noFacts(){clearInterval(factT);factT=0;$('fact').classList.remove('show')}
 
 /* ---------- pictures ---------- */
 // jumping inside a film needs a server that answers byte ranges; without it the whole file is fetched first
 let ranged=fetch('v/orbit.mp4',{headers:{Range:'bytes=0-1'}}).then(r=>{const ok=r.status===206;r.body&&r.body.cancel();return ok}).catch(()=>true);
-async function whole(u,on){
-  const r=await fetch(u);if(!r.ok)throw u;const sum=+r.headers.get('Content-Length')||0,rd=r.body.getReader(),c=[];let got=0;
-  for(;;){const x=await rd.read();if(x.done)break;c.push(x.value);got+=x.value.length;on&&sum&&on(Math.min(1,got/sum))}
-  return URL.createObjectURL(new Blob(c,{type:'video/mp4'}))
+async function fetchAll(u,on){
+  const r=await fetch(u);if(!r.ok)throw u;const rd=r.body.getReader(),c=[];let got=0;
+  for(;;){const x=await rd.read();if(x.done)break;c.push(x.value);got+=x.value.length;on&&on(got)}
+  return new Blob(c,{type:'video/mp4'})
 }
-const src=async(v,u,then)=>{
-  if(v.dataset.u)return;v.dataset.u=u;const E=$('enter');let s=u;
-  if(!await ranged){const say=v===V[0];if(say){E.disabled=true;E.textContent='טוען את הסיור'}
-    try{s=await whole(u,say?p=>E.textContent=`טוען את הסיור ${Math.round(p*100)}%`:null);if(say){E.disabled=false;E.textContent='כניסה לסיור'}}catch(e){delete v.dataset.u;if(say)E.textContent='הטעינה נכשלה, רעננו את הדף';return}}
-  v.addEventListener('error',()=>delete v.dataset.u,{once:true});v.src=s;v.load();then&&then(v)};
+const whole=u=>fetchAll(u).then(b=>URL.createObjectURL(b));
+const src=async(v,u,then)=>{if(v.dataset.u)return;v.dataset.u=u;const s=await ranged?u:await whole(u).catch(()=>u);if(v.dataset.u!==u)return;v.src=s;v.load();then&&then(v)};
+const drop=v=>{delete v.dataset.u;v.removeAttribute('src');v.load()};
 const play=v=>{const p=v.play();if(p)p.catch(()=>{})};
 const prime=v=>{const p=v.play();if(p)p.then(()=>{if(v!==shown||!gas&&mode!=='go360')v.pause()}).catch(()=>{})};   // iPhone paints nothing before a first play
 function freeze(){if(shown.readyState<2)return;const w=shown.videoWidth,h=shown.videoHeight;if(H.width!==w){H.width=w;H.height=h}hc.drawImage(shown,0,0,w,h);H.getAnimations().forEach(a=>a.cancel());H.style.opacity=1}
@@ -132,7 +146,7 @@ function cut(v,t,ms,then){
   const seek=()=>{if(id!==busy)return;const x=clamp(t,0,(v.duration||1e9)-half);if(Math.abs(v.currentTime-x)<.004&&v.readyState>=2)return ready();v.addEventListener('seeked',ready);v.currentTime=x};
   v.readyState>=1?seek():v.addEventListener('loadedmetadata',seek,{once:true});
 }
-[O,...V,Q].forEach(v=>{v.muted=true;v.addEventListener('waiting',()=>{if(v===shown)$('wait').classList.add('show')});['playing','seeked','canplay','pause'].forEach(e=>v.addEventListener(e,()=>{if(v===shown)$('wait').classList.remove('show')}))});
+[O,F,Q].forEach(v=>{v.muted=true;v.addEventListener('waiting',()=>{if(v===shown)$('wait').classList.add('show')});['playing','seeked','canplay','pause'].forEach(e=>v.addEventListener(e,()=>{if(v===shown)$('wait').classList.remove('show')}))});
 
 /* ---------- scroll drives the film (rules of the scroll-video skill) ----------
    page position <-> film second. A finger, wheel or key scrolls the page and the film follows, softened;
@@ -140,7 +154,7 @@ function cut(v,t,ms,then){
 const road=$('road'),saver=!!(navigator.connection&&navigator.connection.saveData);let pps=180,wide=0,lastY=0,target=0,painted=-1;
 function measure(){if(innerWidth===wide)return;wide=innerWidth;const t=mode==='tour'?now():0;pps=innerHeight/4.5;road.style.height=`calc(${Math.ceil(END*pps)}px + 100lvh)`;if(t)place(t)}   // only on a width change: a phone's address bar must not move the film
 const place=t=>{scrollTo(0,t*pps);lastY=scrollY};
-function paint(n){const t=(n+.5)/D.fps;if(shown!==F||pick(t)!==clip())return cutF(t,0);if(!F.seeking&&n!==painted){painted=n;F.currentTime=t-from(clip())}}
+function paint(n){const t=(n+.5)/D.fps;if(shown!==F)return cut(F,t,0);if(!F.seeking&&n!==painted){painted=n;F.currentTime=t}}
 function follow(dt){
   bk=null;scrub+=(target-scrub)*(1-Math.exp(-dt*8.4));if(Math.abs(target-scrub)<.012)scrub=target;
   if(!F.paused)F.pause();paint(Math.round(clamp(scrub,0,END)*D.fps))   // never while a jump is running, then straight to the newest frame
@@ -148,14 +162,15 @@ function follow(dt){
 const keep=t=>{try{t===null?sessionStorage.removeItem('t'):sessionStorage.setItem('t',t.toFixed(2))}catch(e){}};let kept=0;
 
 /* ---------- where we are ---------- */
-const now=()=>{const i=V.indexOf(shown);return i>=0?from(i)+shown.currentTime:shown===Q&&loop?loop.t:0};
+const now=()=>shown===F?F.currentTime:shown===Q&&loop?loop.t:0;
 const setMode=m=>{mode=m;S.dataset.mode=m==='go360'?'tour':m;document.documentElement.classList.toggle('scroll',m!=='orbit'&&m!=='dive')};
 let tipT;function tip(t,ms=5200){const e=$('tip');clearTimeout(tipT);if(t){e.textContent=t;e.classList.add('show');tipT=setTimeout(()=>e.classList.remove('show'),ms)}else e.classList.remove('show')}
 
 /* ---------- orbit <-> tour ---------- */
 function enter(at){
-  if(mode!=='orbit')return;setMode('dive');load(pick(at));if(F.readyState)prime(F);
-  const begin=()=>{cutF(at+half,220,()=>{setMode('tour');place(at);if(at)return;if(!calm)setGas(.51);tip('גללו כדי להתקדם בבית, או קבעו קצב קבוע בידית')})};
+  if(mode!=='orbit')return;if(!ready)return void loadFilm().then(()=>enter(at)).catch(()=>{});
+  noFacts();setMode('dive');prime(F);
+  const begin=()=>{cut(F,at+half,220,()=>{drop(O);setMode('tour');place(at);if(at)return;if(!calm)setGas(.51);tip('גללו כדי להתקדם בבית, או קבעו קצב קבוע בידית')})};
   const end=D.orbit.n/D.fps,left=end-O.currentTime;O.loop=false;
   if(at||calm||left<=0||O.readyState<2||O.paused)return begin();
   O.playbackRate=clamp(left/2.2,1,4);const t0=performance.now(),wait=()=>{if(O.currentTime>=end-.05||O.ended||performance.now()-t0>6500){O.playbackRate=1;begin()}else requestAnimationFrame(wait)};wait()
@@ -174,12 +189,10 @@ function drive(r){   // r: film seconds per second, sign = direction
   if(busy){bk=null;return}
   if(!r){bk=null;if(!shown.paused)shown.pause();return}
   if(r<0){if(!F.paused)F.pause();bk=Math.max(0,(bk??now())+r*step);return paint(Math.floor(bk*D.fps))}   // backwards frame by frame: a full picture every 8 frames keeps it quick
-  bk=null;const go=()=>{F.playbackRate=Math.abs(r);play(F)},i=clip();
-  if(shown!==F)return cutF(now(),0,go);
-  if(i<V.length-1&&(F.ended||now()>=from(i+1)-half))return cutF(from(i+1)+half,0,go);
+  bk=null;if(shown!==F)return cut(F,now(),0,()=>{F.playbackRate=r;play(F)});
   if(Math.abs(F.playbackRate-r)>.02)F.playbackRate=r;if(F.paused&&!F.ended)play(F)
 }
-function goTo(t){if(mode!=='tour')return;setGas(0);scrub=null;place(t);cutF(t+half,320)}
+function goTo(t){if(mode!=='tour')return;setGas(0);scrub=null;place(t);cut(F,t+half,320)}
 
 /* ---------- 360 ---------- */
 const near=()=>{const t=now();return D.loops.find(l=>t>l.t-4&&t<l.t+2.5)};
@@ -200,17 +213,17 @@ function tick(ts){
     if(Math.abs(y-lastY)>1.5&&!gh){lastY=y;target=clamp(y/pps,0,END);if(gas)setGas(0);if(scrub===null){scrub=t;tip('')}if(busy)scrub=target}   // the visitor scrolled
     if(!busy){
       if(scrub!==null){follow(dt);if(scrub>=END-.02)return toOrbit()}
-      else{const r=rate(gas);if(r>0&&t>=END||r<0&&t<=.15)return toOrbit();drive(r);if(r&&!busy)place(now())}
-      if(ts-kept>700){kept=ts;keep(t);const i=clip();if(from(i+1)-t<25)load(i+1);if(i&&t-from(i)<12)load(i-1)}
+      else{const r=rate(gas);if(r>0&&(t>=END||F.ended)||r<0&&t<=.15)return toOrbit();drive(r);if(r&&!busy)place(now())}
+      if(ts-kept>700){kept=ts;keep(t)}
     }
-    const l=near(),b=$('b360');b.classList.toggle('near',!!l);if(l&&b.dataset.n!==l.n){b.dataset.n=l.n;b.textContent='כניסה ל־360° '+l.n}b.tabIndex=l?0:-1;const ahead=l||D.loops.find(x=>x.t>t&&x.t-t<9);if(ahead)load360(D.loops.indexOf(ahead));
+    const l=near(),b=$('b360');b.classList.toggle('near',!!l);if(l&&b.dataset.n!==l.n){b.dataset.n=l.n;b.textContent='כניסה ל־360° '+l.n}b.tabIndex=l?0:-1;const ahead=l||D.loops.find(x=>x.t>t&&x.t-t<18);if(ahead)load360(D.loops.indexOf(ahead));
     let k=0;D.rooms.forEach((x,i)=>{if(t>=x.t-1.2)k=i});if(t<D.rooms[0].t-1.2)k=-1;
     if(k!==room){room=k;chips.forEach((c,i)=>c.setAttribute('aria-current',i===k));const c=chips[Math.max(0,k)],L=$('list');L.scrollBy({left:c.getBoundingClientRect().left+c.offsetWidth/2-L.getBoundingClientRect().left-L.clientWidth/2,behavior:calm?'auto':'smooth'})}
     $('bar').firstChild.style.transform=`scaleX(${clamp(t/D.dur,0,1)})`
   }else if(mode==='go360'&&!busy){
     const d=loop.t-now();if(Math.abs(d)<.06||go360.s&&Math.sign(d)!==go360.s){go360.s=0;shown.pause();if(Q.readyState>=2)arrive();else $('wait').classList.add('show')}else{go360.s=Math.sign(d);drive(Math.sign(d)*clamp(Math.abs(d)*1.2,.6,2));if(!busy)place(now())}
   }else if(mode==='look'&&!busy){
-    if(leaving){const d=want-ang,s=clamp(d*5,-170,170)*dt;ang+=Math.abs(s)>Math.abs(d)?d:s;if(Math.abs(want-ang)<.8){const l=loop;return cutF(l.t+half,200,()=>{loop=null;setMode('tour');place(l.t);setGas(.51)})}}
+    if(leaving){const d=want-ang,s=clamp(d*5,-170,170)*dt;ang+=Math.abs(s)>Math.abs(d)?d:s;if(Math.abs(want-ang)<.8){const l=loop;return cut(F,l.t+half,200,()=>{loop=null;setMode('tour');place(l.t);setGas(.51)})}}
     else{if(!drag){want+=vel*dt;vel*=Math.exp(-dt*3)}ang+=(want-ang)*(1-Math.exp(-dt*16))}
     const x=lookTime(ang)+half;if(!Q.seeking&&Math.abs(Q.currentTime-x)>half)Q.currentTime=clamp(x,0,Q.duration-half);
     $('dir').setAttribute('transform',`rotate(${-ang})`)
@@ -236,14 +249,15 @@ addEventListener('keydown',e=>{
   else if(mode==='look'){const s={ArrowRight:-25,ArrowLeft:25}[e.key];if(s&&!leaving)want+=s;else if(e.key==='Escape')exit360()}});
 $('enter').onclick=()=>enter(0);$('exit').onclick=()=>{if(!busy)toOrbit()};$('b360').onclick=go360;$('leave').onclick=exit360;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='orbit'&&!calm)play(O)});
-addEventListener('pointerdown',()=>[...V,Q].forEach(v=>{if(v.src&&v!==shown)prime(v)}),{once:true});
+addEventListener('pointerdown',()=>[F,Q].forEach(v=>{if(v.src&&v!==shown)prime(v)}),{once:true});
 addEventListener('resize',measure);history.scrollRestoration='manual';measure();
 addEventListener('load',()=>{
   let back=0;try{back=+sessionStorage.getItem('t')||0}catch(e){}
   if(back>0)return enter(clamp(back,0,END-1));                                   // reloaded in the middle: the same place
   if(calm||saver)return;                                                         // still picture, nothing downloaded until the visitor enters
   src(O,'v/orbit.mp4',v=>{if(mode==='orbit')play(v)});addEventListener('pointerdown',()=>{if(mode==='orbit'&&O.paused)play(O)},{once:true});
-  load(0)});
+  // the orbit comes first, then the film
+  let on=false;const go=()=>{if(!on){on=true;loadFilm().catch(()=>{})}};O.addEventListener('canplaythrough',go,{once:true});setTimeout(go,3000)});
 requestAnimationFrame(tick);
 </script>
 </body>
