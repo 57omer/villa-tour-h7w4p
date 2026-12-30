@@ -31,9 +31,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #enter{overflow:hidden;min-width:226px;font-variant-numeric:tabular-nums}#enter span{position:relative}
 #enter i{position:absolute;inset:0;background:var(--gold);transform-origin:right;transform:scaleX(var(--p,0));transition:transform .3s linear,opacity .4s .2s}#enter.full i{opacity:0}
 #enter:disabled{cursor:default}
-#fact{left:24px;right:24px;bottom:calc(126px + var(--sb));text-align:center;pointer-events:none;text-shadow:0 1px 10px rgba(20,19,15,.55)}
-[data-mode=orbit] #fact:not(.show){opacity:0}#fact b,#fact span{display:block;text-wrap:balance}#fact b{font-size:25px;line-height:1.25;font-weight:600}#fact span{margin-top:6px;font-size:17px;line-height:1.45}
-[data-mode=orbit] .shade{height:420px;background:linear-gradient(transparent,rgba(20,19,15,.5) 45%,rgba(20,19,15,.78))}
+#fact{left:20px;right:20px;bottom:calc(120px + var(--sb));text-align:center;text-shadow:0 1px 10px rgba(20,19,15,.55)}
+[data-mode=orbit] #fact:not(.show){opacity:0}
+#fact b,#fact span{display:block;text-wrap:balance}#fact b{font-size:24px;line-height:1.2;font-weight:600}#fact>span{margin-top:4px;font-size:15px;line-height:1.4;color:rgba(244,241,234,.86)}
+#figs{display:flex;justify-content:center;margin:16px 0 14px}#figs div{flex:1 1 0;max-width:150px;padding:0 6px}#figs div+div{border-right:1px solid var(--line)}
+#figs strong{display:block;font-size:30px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}#figs div span{margin-top:5px;font-size:14px;line-height:1.3}
+#dots{display:flex;justify-content:center;gap:6px}#dots i{width:16px;height:2px;background:var(--line);transition:background .2s}#dots i.on{background:var(--gold)}
+[data-mode=orbit] .shade{height:480px;background:linear-gradient(transparent,rgba(20,19,15,.5) 45%,rgba(20,19,15,.78))}
 #enter:not(:disabled):active{transform:translateX(-50%) scale(.97)}
 
 #rooms{inset:auto 0 0;padding-bottom:calc(14px + var(--sb))}
@@ -56,6 +60,21 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #b360:active{transform:scale(.96)}
 
 #exit{left:14px;top:calc(14px + var(--st));height:44px;padding:0 18px;border-radius:22px;background:var(--dim);font-size:15px}
+#map{right:14px;top:calc(14px + var(--st));width:148px;padding:8px 8px 6px;border-radius:14px;background:var(--dim)}
+#map svg{display:block;width:100%;height:86px}#map span{display:block;margin-top:4px;font-size:13px;line-height:1.3;text-align:center;color:rgba(244,241,234,.86)}#map:active{background:rgba(20,19,15,.78)}
+.pl .rm{fill:rgba(244,241,234,.17);transition:fill .25s}.pl .rm.on{fill:rgba(217,193,154,.62)}.pl .wl{fill:var(--paper);opacity:.86}.pl .gl{fill:none;stroke:#9fc0c4;stroke-width:1.6}
+.pl .lot{fill:none;stroke:var(--line);stroke-width:3}.pl .hs{fill:rgba(244,241,234,.86)}.pl .wt{fill:#8fb0b3}.pl .pg{fill:rgba(244,241,234,.3)}
+.me circle{fill:var(--gold);stroke:var(--ink);stroke-width:1.5}.me path{fill:var(--gold);opacity:.42}
+#info{left:14px;bottom:calc(98px + var(--sb));width:max-content;min-width:176px;max-width:calc(100% - 98px);padding:12px 16px 13px;border-radius:14px;background:var(--dim);pointer-events:none;transition:opacity .22s var(--out),transform .3s var(--out),visibility 0s .22s}
+#info h2{margin:0;font-size:15px;line-height:1.3;font-weight:600;color:var(--gold)}#info p{margin:2px 0 0;display:flex;align-items:baseline;gap:9px;white-space:nowrap}#info p b{font-size:27px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}#info p span{font-size:14px;color:rgba(244,241,234,.8)}
+#info dl{margin:7px 0 0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 12px;font-size:14px;line-height:1.35}#info dt{color:rgba(244,241,234,.74)}#info dd{margin:0;font-variant-numeric:tabular-nums}
+#stage #info:not(.show),#tip.show~#info{opacity:0;visibility:hidden}#stage:not([data-mode=look]) #b360.near~#info{transform:translateY(-66px)}
+#stage[data-mode=look] #info.show{bottom:auto;top:calc(14px + var(--st));transform:none;min-width:0;max-width:calc(100% - 190px)}[data-mode=look] #info dl{display:none}[data-mode=look] #info p{flex-wrap:wrap;gap:0 9px}
+#plan{inset:0;z-index:5;display:flex;flex-direction:column;gap:6px;padding:calc(14px + var(--st)) 16px calc(18px + var(--sb));background:rgba(20,19,15,.97);touch-action:none}#plan.open{opacity:1;visibility:visible;transition-delay:0s}
+#plan header{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:600}#plan header button{height:44px;padding:0 18px;border-radius:22px;background:rgba(244,241,234,.14);font-size:15px;font-weight:400}
+#plan h3{margin:4px 0 0;font-size:14px;font-weight:400;color:rgba(244,241,234,.8)}#plan svg{flex:1 1 0;min-height:0;width:100%}#plan .rm{cursor:pointer;fill:rgba(244,241,234,.13)}#plan .rm.on{fill:rgba(217,193,154,.62)}
+#plan text{fill:var(--paper);font-size:9.5px;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(20,19,15,.6);stroke-width:2px}
+#yard{display:flex;gap:8px;margin-top:4px}#yard button{flex:1;height:46px;border-radius:12px;background:rgba(244,241,234,.13);font-size:14px;white-space:nowrap}#yard button.on{background:var(--gold);color:var(--ink)}
 #look{inset:auto 0 calc(38px + var(--sb));display:flex;flex-direction:column;align-items:center;gap:18px}
 #look p{margin:0;font-size:16px;text-shadow:0 1px 8px rgba(20,19,15,.7)}
 #ring{width:64px;height:64px}#ring circle{fill:none;stroke:var(--line);stroke-width:2}#ring path{fill:var(--gold)}
@@ -65,6 +84,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #wait{left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--paper);animation:r .8s linear infinite;pointer-events:none}#wait.show{opacity:1;visibility:visible;transition-delay:.35s}
 @keyframes r{to{transform:rotate(1turn)}}
 @media (hover:hover){#enter:hover,#leave:hover,#b360:hover{background:#fff}#list button:hover{color:var(--paper)}}
+@media (max-height:600px){#info dl{display:none}#figs{margin:8px 0}}
 @media (max-height:560px){#gas{height:170px;bottom:calc(78px + var(--sb))}#gas .fill{height:60px}#b360{bottom:calc(78px + var(--sb))}}
 @media (prefers-reduced-motion:reduce){.ui,#gas.free #knob,#gas.free .fill{transition-duration:.01s}}
 </style>
@@ -79,7 +99,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <canvas id="hold" aria-hidden="true"></canvas>
   <div class="shade"></div>
 
-  <div id="fact" class="ui m-orbit"><b></b><span></span></div>
+  <button id="fact" class="ui m-orbit" aria-label="לנתון הבא"><b></b><span></span><div id="figs"></div><div id="dots"></div></button>
   <button id="enter" class="ui m-orbit"><i></i><span id="say">כניסה לסיור</span></button>
 
   <div id="credit" class="ui m-orbit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
@@ -98,9 +118,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
     <svg id="ring" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="28"/><path id="dir" d="M0 0L-12 -25.300A28 28 0 0 1 12 -25.300Z"/></svg>
     <button id="leave">יציאה מ־360°</button>
   </div>
-  <div id="tip" class="ui" role="status"></div><div id="wait" class="ui"></div>
+  <button id="map" class="ui m-tour m-look" aria-label="פתיחת מפת הבית"><svg class="pl" aria-hidden="true"></svg><span></span></button>
+  <div id="tip" class="ui" role="status"></div>
+  <section id="info" class="ui m-tour m-look" aria-live="polite"><h2></h2><p><b></b><span></span></p><dl></dl></section>
+  <div id="plan" class="ui" role="dialog" aria-modal="true" aria-label="מפת הבית"><header>מפת הבית<button id="shut">סגירה</button></header><h3>קומה עליונה</h3><svg class="pl"></svg><h3>קומת קרקע</h3><svg class="pl"></svg><h3>חוץ</h3><div id="yard"></div></div><div id="wait" class="ui"></div>
 </main>
-<script src="data.js?v=48b278b3"></script>
+<script src="data.js?v=932016c8"></script>
+<script src="plan.js?v=7cf187a0"></script>
 <script>
 const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),F=$('vf'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),half=.5/D.fps,END=D.dur-.12,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -126,7 +150,13 @@ let orb=null;const orbU=()=>orb||(hv?'v/orbit-h2.mp4':'v/orbit.mp4');
 async function warm(){if(!orb)orb=await whole(orbU()).catch(()=>null);for(let k=0;k<D.loops.length;k++)await fetchAll(D.loops[k].f||`v/360-${k}.mp4`).catch(()=>{})}
 /* details about the house pass the time */
 let factT=0,factN=-1;
-function facts(){if(factT)return;const e=$('fact'),next=()=>{factN=(factN+1)%D.facts.length;const[a,b]=D.facts[factN];e.classList.remove('show');setTimeout(()=>{e.firstElementChild.textContent=a;e.lastElementChild.textContent=b;e.classList.add('show')},factT?320:0)};next();factT=setInterval(next,5000)}
+const ltr=x=>x.replace(/[\d.]+(?:[×– ]+[\d.]+)+/g,m=>'\u2066'+m+'\u2069');   // 5.30 × 1.10 keeps its order inside Hebrew
+function nextFact(){const e=$('fact'),first=factN<0;factN=(factN+1)%D.facts.length;const[a,b,f]=D.facts[factN];e.classList.remove('show');
+  setTimeout(()=>{if(mode!=='orbit'||!factT)return;e.children[0].textContent=a;e.children[1].textContent=b;
+    $('figs').replaceChildren(...f.map(([v,l])=>{const d=document.createElement('div'),x=document.createElement('strong'),y=document.createElement('span');x.textContent=v;y.textContent=l;d.append(x,y);return d}));
+    $('dots').replaceChildren(...D.facts.map((_,k)=>{const i=document.createElement('i');i.className=k===factN?'on':'';return i}));e.classList.add('show')},first?0:240)}
+function facts(){if(factT)return;factT=setInterval(nextFact,5500);nextFact()}
+$('fact').onclick=()=>{clearInterval(factT);factT=setInterval(nextFact,8000);nextFact()};
 function noFacts(){clearInterval(factT);factT=0;$('fact').classList.remove('show')}
 
 /* ---------- pictures ---------- */
@@ -189,7 +219,7 @@ function enter(at){
     if(!O.seeking){if(p>=1)return begin();seen=ts;O.currentTime=(Math.floor(x*D.fps)+.5)/D.fps}else if(ts-seen>900)return begin();
     requestAnimationFrame(turn)};requestAnimationFrame(turn)
 }
-function toOrbit(){keep(null);setGas(0);scrollTo(0,0);lastY=0;src(O,orbU());scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>{play(O);park()})}
+function toOrbit(){keep(null);setGas(0);scrollTo(0,0);lastY=0;src(O,orbU());scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>{play(O);park();facts()})}
 
 /* ---------- pace ---------- */
 const rate=g=>Math.abs(g)<.1?0:Math.sign(g)*(.4+2.1*Math.pow((Math.abs(g)-.1)/.9,1.6));
@@ -218,11 +248,43 @@ function lookTime(a){const l=loop,y=l.yaw,n=y.length-1,T=y[n],d=Math.sign(T);let
 D.loops.forEach(l=>{const d=Math.sign(l.yaw[l.yaw.length-1]);l.mono=l.yaw.every((v,i,a)=>!i||(v-a[i-1])*d>=0)});
 function exit360(){if(mode!=='look'||leaving)return;leaving=true;vel=0;from=ang;want=Math.round(ang/360)*360}
 
+/* ---------- map and room data (plan.js, made by film/ui/plan.py from the drawings) ---------- */
+const P=window.PLAN,FL=['קומת קרקע','קומה עליונה','חוץ'],VB=['150 78 262 172','150 78 262 172','28 34 470 262'],
+  SHORT={entry:'כניסה',living:'סלון',kitchen:'מטבח ואוכל',family:'משפחה',study:'עבודה',bed1:'שינה 1',bed2:'שינה 2',stairs:'מדרגות',upfam:'משפחה',kid1:'ילדים 1',kid2:'ילדים 2',closet:'ארונות',master:'הורים',mbath:'רחצה',terrace:'מרפסת'};
+const el=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+function draw(svg,fl,big){
+  svg.replaceChildren();svg.setAttribute('viewBox',VB[fl]);
+  if(fl===2){el('path',{d:P.site.plot,class:'lot'},svg);el('path',{d:P.site.house,class:'hs'},svg);el('path',{d:P.site.pergola,class:'pg'},svg);el('path',{d:P.site.kitchen,class:'hs'},svg);el('path',{d:P.site.pool,class:'wt'},svg)}
+  for(const id in P.shape)if(P.fl[id]===fl&&fl<2){const e=el('path',{d:P.shape[id],class:'rm','data-z':id},svg);if(big){e.setAttribute('role','button');e.setAttribute('aria-label',P.info[id][0]);e.onclick=()=>jump(id)}}
+  if(fl<2){el('path',{d:P.wall[fl],class:'wl'},svg);el('path',{d:P.glass[fl],class:'gl'},svg)}
+  if(big)for(const id in SHORT)if(P.fl[id]===fl)el('text',{x:P.mid[id][0],y:P.mid[id][1]+3},svg).textContent=SHORT[id];
+  const k=(fl===2?1.75:1)*(big?1:1.45),g=el('g',{class:'me'},svg);el('path',{d:`M0 0L${30*k} ${-15*k}A${33.5*k} ${33.5*k} 0 0 1 ${30*k} ${15*k}Z`},g);el('circle',{r:5.2*k},g);svg.me=g
+}
+const mini=$('map').firstChild,[upS,gfS]=$('plan').querySelectorAll('svg');draw(upS,1,true);draw(gfS,0,true);
+['pool','pergola','grill','garden'].forEach(id=>{const b=document.createElement('button');b.textContent=P.info[id][0];b.dataset.z=id;b.onclick=()=>jump(id);$('yard').append(b)});
+let zone='',floor=-1,back0=null;const planOpen=()=>$('plan').classList.contains('open');
+function shutPlan(){$('plan').classList.remove('open');if(back0){back0.focus({preventScroll:true});back0=null}}
+function openPlan(e){if(busy)return;setGas(0);$('plan').classList.add('open');if(e&&e.detail===0){back0=$('map');$('shut').focus({preventScroll:true})}}   // the focus moves only for a keyboard: after a touch Safari would draw a ring
+function jump(id){shutPlan();if(mode==='look'){loop=null;leaving=false;setMode('tour')}goTo(P.go[id])}
+$('map').onclick=openPlan;$('shut').onclick=shutPlan;
+function where(){
+  const t=now(),q=clamp(t*4,0,P.track.length/4-1.001),i=Math.floor(q),u=q-i,a=i*4,A=P.track,f=A[a+3];
+  const x=A[a]+(A[a+4]-A[a])*u,y=A[a+1]+(A[a+5]-A[a+1])*u,h=A[a+2]+(((A[a+6]-A[a+2])%360+540)%360-180)*u+(mode==='look'?ang:0);
+  if(f!==floor){floor=f;draw(mini,f);$('map').lastChild.textContent=FL[f];zone=null}
+  const b=VB[f].split(' ').map(Number),m=f===2?10:4,X=clamp(x,b[0]+m,b[0]+b[2]-m),Y=clamp(y,b[1]+m,b[1]+b[3]-m),T=`translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${(-h).toFixed(1)})`;
+  mini.me.setAttribute('transform',T);if(planOpen())[gfS,upS].forEach((s,k)=>{s.me.style.display=f===k?'':'none';s.me.setAttribute('transform',T)});
+  let z='';for(const[s,id]of P.zones){if(t<s)break;z=id}
+  if(z===zone)return;zone=z;S.querySelectorAll('[data-z]').forEach(e=>e.classList.toggle('on',e.dataset.z===z));
+  const e=$('info');e.classList.remove('show');clearTimeout(where.t);if(!z)return;
+  where.t=setTimeout(()=>{const[n,v,sub,rows]=P.info[z],p=e.children[1];e.children[0].textContent=n;p.firstChild.textContent=ltr(v);p.lastChild.textContent=ltr(sub);
+    e.children[2].replaceChildren(...rows.flatMap(([k,w])=>{const a=document.createElement('dt'),c=document.createElement('dd');a.textContent=k;c.textContent=ltr(w);return[a,c]}));e.classList.add('show')},180)
+}
+
 /* ---------- every frame ---------- */
 const chips=D.rooms.map((r,i)=>{const b=document.createElement('button');b.textContent=r.n;b.onclick=()=>goTo(r.t);$('list').append(b);return b});let room=-1;
 let last=performance.now();
 function tick(ts){
-  requestAnimationFrame(tick);const dt=step=Math.min(.05,(ts-last)/1000);last=ts;
+  requestAnimationFrame(tick);const dt=step=Math.min(.05,(ts-last)/1000);last=ts;if(mode==='tour'||mode==='go360'||mode==='look')where();
   if(mode==='tour'){
     const t=now(),y=scrollY;
     if(Math.abs(y-lastY)>1.5&&!gh){lastY=y;target=clamp(y/pps,0,END);if(gas)setGas(0);if(scrub===null){scrub=t;tip('')}if(busy)scrub=target}   // the visitor scrolled
@@ -260,6 +322,7 @@ G.addEventListener('pointerdown',e=>{gh=1;G.setPointerCapture(e.pointerId);setGa
 G.addEventListener('pointermove',e=>{if(gh)setGas(gval(e),true)});
 const gu=()=>{if(gh){gh=null;setGas(gas)}};G.addEventListener('pointerup',gu);G.addEventListener('pointercancel',gu);
 addEventListener('keydown',e=>{
+  if(planOpen()){if(e.key==='Escape')shutPlan();return}
   if(mode==='tour'){const s={ArrowUp:.2,ArrowDown:-.2}[e.key];if(s&&e.target===G){setGas(Math.abs(gas+s)<.15?0:gas+s);e.preventDefault()}else if(e.key==='Escape')toOrbit()}
   else if(mode==='look'){const s={ArrowRight:-25,ArrowLeft:25}[e.key];if(s&&!leaving)want+=s;else if(e.key==='Escape')exit360()}});
 $('enter').onclick=()=>enter(0);$('exit').onclick=()=>{if(!busy)toOrbit()};$('b360').onclick=go360;$('leave').onclick=exit360;
