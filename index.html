@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 [data-mode=orbit] #fact:not(.show){opacity:0}
 #fact b,#fact span{display:block;text-wrap:balance}#fact b{font-size:24px;line-height:1.2;font-weight:600}#fact>span{margin-top:4px;font-size:15px;line-height:1.4;color:rgba(244,241,234,.86)}
 #figs{display:flex;justify-content:center;margin:16px 0 14px}#figs div{flex:1 1 0;max-width:150px;padding:0 6px}#figs div+div{border-right:1px solid var(--line)}
-#figs strong{display:block;font-size:30px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}#figs div span{margin-top:5px;font-size:14px;line-height:1.3}
+#figs strong{display:block;font-size:min(30px,7vw);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}#figs div span{margin-top:5px;font-size:14px;line-height:1.3}
 #figs.four strong{font-size:20px}#figs.four div{padding:0 3px}#figs.four div span{font-size:13px}
 #dots{display:flex;justify-content:center;gap:6px}#dots i{width:16px;height:2px;background:var(--line);transition:background .2s}#dots i.on{background:var(--gold)}
 [data-mode=orbit] .shade{height:480px;background:linear-gradient(transparent,rgba(20,19,15,.5) 45%,rgba(20,19,15,.78))}
@@ -89,8 +89,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @media (max-height:560px){#gas{height:170px;bottom:calc(78px + var(--sb))}#gas .fill{height:60px}#b360{bottom:calc(78px + var(--sb))}}
 @media (prefers-reduced-motion:reduce){.ui,#gas.free #knob,#gas.free .fill{transition-duration:.01s}}
 /* ---------- wide screens: the same film, cropped wide, beside a panel with the map, the facts and the rooms ---------- */
-@media (min-width:1000px) and (min-aspect-ratio:5/4){
-#stage,#stage[data-mode=orbit]{--pn:clamp(320px,26vw,430px);--m:28px;--w:calc(var(--pn) - 2*var(--m));width:auto;background:var(--ink)}
+@media (min-width:1000px) and (min-aspect-ratio:5/4),(min-width:720px) and (min-height:560px) and (min-aspect-ratio:1/1){
+#stage,#stage[data-mode=orbit]{--pn:clamp(270px,26vw,430px);--m:clamp(18px,2.2vw,28px);--w:calc(var(--pn) - 2*var(--m));width:auto;background:var(--ink)}
 #stage video,#hold{width:calc(100% - var(--pn));inset:0 auto 0 0}
 .shade,[data-mode=orbit] .shade{right:var(--pn);height:150px;background:linear-gradient(transparent,rgba(20,19,15,.4))}[data-mode=orbit] .shade{display:none}
 #fact{left:auto;right:var(--m);width:var(--w);top:var(--m);bottom:150px;display:flex;flex-direction:column;justify-content:center;text-align:right;text-shadow:none}
@@ -111,12 +111,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #stage[data-mode=look] #info.show{left:28px;top:22px}
 #plan{display:grid;grid-template:auto auto 1fr auto auto/1fr 1fr;gap:10px 40px;padding:28px 48px}#plan header,#plan h3:nth-of-type(3),#yard{grid-column:1/-1}#plan h3:nth-of-type(1){grid-area:2/1}#plan h3:nth-of-type(2){grid-area:2/2}#plan svg{grid-row:3;height:100%}
 }
-@media (min-width:1000px) and (min-aspect-ratio:5/4) and (min-height:800px){
+@media (min-width:1000px) and (min-aspect-ratio:1/1) and (min-height:800px){
 #info,#stage[data-mode=look] #info.show{left:auto;right:var(--m);top:calc(var(--m) + min(24vh,230px) + 66px);bottom:auto;width:var(--w);max-width:none;padding:0;background:none}
 #stage:not([data-mode=look]) #b360.near~#info{transform:none}[data-mode=look] #info dl{display:grid}[data-mode=look] #info div{display:block}
 #info h2{font-size:18px}#info p b{font-size:32px}#info div{font-size:16px}#info dl{font-size:15px}
 #tip.show~#info.show{opacity:1;visibility:visible}
 }
+@media (min-width:720px) and (max-width:1199px) and (min-height:560px) and (min-aspect-ratio:1/1){#list{grid-template-columns:1fr 1fr}#list button{height:clamp(28px,4.6vh,34px)}#fact b{font-size:27px}#figs strong,#figs.four strong{font-size:24px}#figs div span,#figs.four div span{font-size:15px}#info,#stage[data-mode=look] #info.show{max-width:300px}}
 @media (hover:hover){#map:hover{background:rgba(244,241,234,.13)}}
 </style>
 <noscript><style>.ui{display:none!important}</style></noscript>
@@ -154,8 +155,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <section id="info" class="ui m-tour m-look" aria-live="polite"><h2></h2><p><b></b><span></span></p><div></div><dl></dl></section>
   <div id="plan" class="ui" role="dialog" aria-modal="true" aria-label="מפת הבית"><header>מפת הבית<button id="shut">סגירה</button></header><h3>קומה עליונה</h3><svg class="pl"></svg><h3>קומת קרקע</h3><svg class="pl"></svg><h3>חוץ</h3><div id="yard"></div></div><div id="wait" class="ui"></div>
 </main>
-<script src="data.js?v=dd6a051d"></script>
-<script src="plan.js?v=6d08c1f5"></script>
+<script src="data.js?v=804bd05a"></script>
+<script src="plan.js?v=5e1c5414"></script>
 <script>
 const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),F=$('vf'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),half=.5/D.fps,END=D.dur-.12,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -374,6 +375,8 @@ $('enter').onclick=()=>enter(0);$('exit').onclick=()=>{if(!busy)toOrbit()};$('b3
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='orbit'&&!calm)play(O)});
 addEventListener('pointerdown',()=>[F,Q].forEach(v=>{if(v.src&&v!==shown)prime(v)}),{once:true});
 addEventListener('resize',measure);history.scrollRestoration='manual';measure();
+// a browser may keep an old copy of this page for ten minutes: when the server has a newer one, open it (once, and only before the tour starts)
+fetch(location.pathname,{cache:'reload'}).then(r=>{const m=r.headers.get('last-modified'),n=Date.parse(m);if(r.ok&&n>Date.parse(document.lastModified)+1500&&mode==='orbit'&&sessionStorage.fresh!==m){sessionStorage.fresh=m;location.reload()}}).catch(()=>{});
 addEventListener('load',()=>{
   // every visit opens on the orbit; only the film files are remembered, never the place
   if(calm||saver)return;                                                         // still picture, nothing downloaded until the visitor enters
