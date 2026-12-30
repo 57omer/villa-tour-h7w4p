@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #fact{left:20px;right:20px;bottom:calc(120px + var(--sb));text-align:center;text-shadow:0 1px 10px rgba(20,19,15,.55)}
 [data-mode=orbit] #fact:not(.show){opacity:0}
 #fact b,#fact span{display:block;text-wrap:balance}#fact b{font-size:24px;line-height:1.2;font-weight:600}#fact>span{margin-top:4px;font-size:15px;line-height:1.4;color:rgba(244,241,234,.86)}
-#figs{display:flex;justify-content:center;margin:16px 0 14px}#figs div{flex:1 1 0;max-width:150px;padding:0 6px}#figs div+div{border-right:1px solid var(--line)}
+#figs{display:flex;justify-content:center;margin:16px 0 14px}#figs div{flex:1 1 0;max-width:150px;padding:0 6px}#figs div+div{border-inline-start:1px solid var(--line)}
 #figs strong{display:block;font-size:min(30px,7vw);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}#figs div span{margin-top:5px;font-size:14px;line-height:1.3}
 #figs.four strong{font-size:20px}#figs.four div{padding:0 3px}#figs.four div span{font-size:13px}
 #dots{display:flex;justify-content:center;gap:6px}#dots i{width:16px;height:2px;background:var(--line);transition:background .2s}#dots i.on{background:var(--gold)}
@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #plan header{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:600}#plan header button{height:44px;padding:0 18px;border-radius:22px;background:rgba(244,241,234,.14);font-size:15px;font-weight:400}
 #plan h3{margin:4px 0 0;font-size:14px;font-weight:400;color:rgba(244,241,234,.8)}#plan svg{flex:1 1 0;min-height:0;width:100%}#plan .rm{cursor:pointer;fill:rgba(244,241,234,.13)}#plan .rm.on{fill:rgba(217,193,154,.62)}
 #plan text{fill:var(--paper);font-size:9.5px;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(20,19,15,.6);stroke-width:2px}
-#yard{display:flex;gap:8px;margin-top:4px}#yard button{flex:1;height:46px;border-radius:12px;background:rgba(244,241,234,.13);font-size:14px;white-space:nowrap}#yard button.on{background:var(--gold);color:var(--ink)}
+#yard{display:flex;gap:8px;margin-top:4px}#yard button{flex:1;height:46px;border-radius:12px;background:rgba(244,241,234,.13);font-size:14px;line-height:1.15}#yard button.on{background:var(--gold);color:var(--ink)}
 #look{inset:auto 0 calc(38px + var(--sb));display:flex;flex-direction:column;align-items:center;gap:18px}
 #look p{margin:0;font-size:16px;text-shadow:0 1px 8px rgba(20,19,15,.7)}
 #ring{width:64px;height:64px}#ring circle{fill:none;stroke:var(--line);stroke-width:2}#ring path{fill:var(--gold)}
@@ -88,21 +88,27 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @media (max-height:600px){#info dl{display:none}#figs{margin:8px 0}}
 @media (max-height:560px){#gas{height:170px;bottom:calc(78px + var(--sb))}#gas .fill{height:60px}#b360{bottom:calc(78px + var(--sb))}}
 @media (prefers-reduced-motion:reduce){.ui,#gas.free #knob,#gas.free .fill{transition-duration:.01s}}
+#lang{top:calc(14px + var(--st));left:50%;transform:translateX(-50%);display:flex;padding:3px;border-radius:23px;background:var(--dim)}
+#lang button{height:40px;padding:0 15px;border-radius:20px;font-size:15px;white-space:nowrap}#lang button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600}
+[dir=ltr] :is(#enter i,#bar i){transform-origin:left}
+@media (max-width:480px){[dir=ltr] #figs.four strong{font-size:min(18px,4.4vw)}[dir=ltr] #figs.four div span{font-size:min(13px,3.7vw)}}
+
 /* ---------- wide screens: the same film, cropped wide, beside a panel with the map, the facts and the rooms ---------- */
 @media (min-width:1000px) and (min-aspect-ratio:5/4),(min-width:720px) and (min-height:560px) and (min-aspect-ratio:1/1){
 #stage,#stage[data-mode=orbit]{--pn:clamp(270px,26vw,430px);--m:clamp(18px,2.2vw,28px);--w:calc(var(--pn) - 2*var(--m));width:auto;background:var(--ink)}
 #stage video,#hold{width:calc(100% - var(--pn));inset:0 auto 0 0}
 .shade,[data-mode=orbit] .shade{right:var(--pn);height:150px;background:linear-gradient(transparent,rgba(20,19,15,.4))}[data-mode=orbit] .shade{display:none}
-#fact{left:auto;right:var(--m);width:var(--w);top:var(--m);bottom:150px;display:flex;flex-direction:column;justify-content:center;text-align:right;text-shadow:none}
+#lang{left:auto;right:var(--m);width:var(--w);top:var(--m);transform:none;background:rgba(244,241,234,.09)}#lang button{flex:1;padding:0}
+#fact{left:auto;right:var(--m);width:var(--w);top:calc(var(--m) + 56px);bottom:150px;display:flex;flex-direction:column;justify-content:center;text-align:start;text-shadow:none}
 #fact b{font-size:32px}#fact>span{margin-top:8px;font-size:17px}
-#figs,#figs.four{display:block;margin:28px 0 26px}#figs div,#figs.four div{max-width:none;padding:13px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--line)}#figs div+div{border-right:0}
-#figs strong{font-size:32px;white-space:nowrap}#figs.four strong{font-size:24px}#figs div span,#figs.four div span{margin:0;font-size:16px;text-align:left}#dots{justify-content:flex-start}
+#figs,#figs.four{display:block;margin:28px 0 26px}#figs div,#figs.four div{max-width:none;padding:13px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--line)}#figs div+div{border-inline-start:0}
+#figs strong{font-size:32px;white-space:nowrap}#figs.four strong{font-size:24px}#figs div span,#figs.four div span{margin:0;font-size:16px;text-align:end}#dots{justify-content:flex-start}
 #enter{left:auto;right:var(--m);width:var(--w);bottom:64px;transform:none}#enter:not(:disabled):active{transform:scale(.98)}
 #credit{left:auto;right:var(--m);width:var(--w);bottom:26px}
 #exit{left:22px;top:22px}
 #map{right:var(--m);top:var(--m);width:var(--w);padding:14px 14px 10px;background:rgba(244,241,234,.07)}#map svg{height:min(24vh,230px)}#map span{margin-top:8px;font-size:14px}
 #rooms{left:auto;right:var(--m);width:var(--w);bottom:var(--m);padding:0}#bar{margin:0 0 10px}
-#list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4px;padding:0;overflow:visible}#list button{height:36px;padding:0;font-size:14px;text-align:right}
+#list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4px;padding:0;overflow:visible}#list button{height:36px;padding:0;font-size:14px;text-align:start}
 #gas{right:calc(var(--pn) + 22px);bottom:28px}
 #b360{left:28px;bottom:28px}
 #info{left:28px;bottom:28px;max-width:330px}
@@ -131,6 +137,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <canvas id="hold" aria-hidden="true"></canvas>
   <div class="shade"></div>
 
+  <div id="lang" class="ui m-orbit" role="group" aria-label="בחירת שפה"><button data-l="he" lang="he">עברית</button><button data-l="en" lang="en">English</button><button data-l="fr" lang="fr">Français</button></div>
   <button id="fact" class="ui m-orbit" aria-label="לנתון הבא"><b></b><span></span><div id="figs"></div><div id="dots"></div></button>
   <button id="enter" class="ui m-orbit"><i></i><span id="say">כניסה לסיור</span></button>
 
@@ -156,8 +163,17 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <div id="plan" class="ui" role="dialog" aria-modal="true" aria-label="מפת הבית"><header>מפת הבית<button id="shut">סגירה</button></header><h3>קומה עליונה</h3><svg class="pl"></svg><h3>קומת קרקע</h3><svg class="pl"></svg><h3>חוץ</h3><div id="yard"></div></div><div id="wait" class="ui"></div>
 </main>
 <script src="data.js?v=804bd05a"></script>
+<script src="lang.js?v=2ed49a48"></script>
 <script src="plan.js?v=5e1c5414"></script>
 <script>
+/* ---------- language: Hebrew is the source, lang.js holds the other two. A link may end in ?lang=en or ?lang=fr ---------- */
+let lang=(q=>{let m='';try{m=localStorage.lang}catch(_){}return [q,m].find(x=>x==='he'||window.LANG[x])||'he'})(new URLSearchParams(location.search).get('lang'));
+const UNIT={'מ״ר':'m²','מ׳':'m','ס״מ':'cm','ק״מ':'km'},num=x=>lang==='fr'?x.replace(/,/g,'\u202f').replace(/\./g,','):x;
+function word(s,kind){
+  if(lang==='he'||!/[\u0590-\u05ff]/.test(s))return lang==='he'?s:num(s);
+  const z=[],k=s.replace(/(כ-)?(\d[\d.,]*(?: × \d[\d.]*)?)[ \u00a0](מ״ר|מ׳|ס״מ|ק״מ)/g,(_,c,n,u)=>{z.push((c?'~':'')+num(n)+'\u00a0'+UNIT[u]);return '#'}),d=window.LANG[lang];
+  if(k==='#')return z[0];const m=k.match(/^כ-([\d.,]+)$/);if(m)return '~'+num(m[1]);
+  const v=d[(kind||'')+k]||d[k];if(!v){(window.untold=window.untold||new Set()).add(k);return s}return v.replace(/#/g,()=>z.shift())}
 const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),F=$('vf'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),half=.5/D.fps,END=D.dur-.12,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let from=0,mode='orbit',shown=O,busy=0,gas=0,scrub=null,loop=null,loaded=-1,ang=0,want=0,vel=0,leaving=false,shownRate=0;
@@ -165,14 +181,14 @@ let from=0,mode='orbit',shown=O,busy=0,gas=0,scrub=null,loop=null,loaded=-1,ang=
 /* ---------- loading ----------
    The whole film arrives before the tour opens, so nothing waits inside it. It is stored in pieces: D.film = [[file,bytes],…]. */
 const hint=async(u,on)=>{for(let k=0;;k++)try{return await fetchAll(u,on)}catch(e){if(k>3)throw e;await new Promise(r=>setTimeout(r,1200*(k+1)))}};
-let film=null,ready=false;
+let film=null,ready=false,said=()=>word('כניסה לסיור');const say=f=>{said=f;$('say').textContent=f()};
 // the same film in HEVC weighs about half; a phone or browser that cannot show it gets the older format
 let hv=!!(D.hevc&&F.canPlayType('video/mp4; codecs="hvc1.1.6.L123.90"'));const files=()=>hv?D.hevc:D.film;
 function loadFilm(){
   if(film)return film;const E=$('enter'),got=files().map(()=>0),sum=files().reduce((a,x)=>a+x[1],0);E.disabled=true;E.classList.remove('full');facts();
-  const show=()=>{const x=Math.min(1,got.reduce((a,b)=>a+b,0)/sum);E.style.setProperty('--p',x);$('say').textContent=`טוען את הסיור ${Math.round(x*100)}%`};show();
-  film=Promise.all(files().map(([u],i)=>hint(u,n=>{got[i]=n;show()}))).then(async b=>{F.preload='auto';F.src=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));F.load();await new Promise((ok,no)=>{F.addEventListener('loadedmetadata',ok,{once:true});F.addEventListener('error',()=>{if(hv){hv=false;film=null;no('hevc')}else no('film')},{once:true});setTimeout(ok,4000);prime(F)});await park();ready=true;E.disabled=false;E.classList.add('full');$('say').textContent='כניסה לסיור';warm()})
-    .catch(e=>{if(e==='hevc')return loadFilm();film=null;E.disabled=false;$('say').textContent='הטעינה נעצרה, נסו שוב';throw e});
+  const show=()=>{const x=Math.min(1,got.reduce((a,b)=>a+b,0)/sum);E.style.setProperty('--p',x);say(()=>word('טוען את הסיור')+' '+Math.round(x*100)+(lang==='fr'?'\u00a0%':'%'))};show();
+  film=Promise.all(files().map(([u],i)=>hint(u,n=>{got[i]=n;show()}))).then(async b=>{F.preload='auto';F.src=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));F.load();await new Promise((ok,no)=>{F.addEventListener('loadedmetadata',ok,{once:true});F.addEventListener('error',()=>{if(hv){hv=false;film=null;no('hevc')}else no('film')},{once:true});setTimeout(ok,4000);prime(F)});await park();ready=true;E.disabled=false;E.classList.add('full');say(()=>word('כניסה לסיור'));warm()})
+    .catch(e=>{if(e==='hevc')return loadFilm();film=null;E.disabled=false;say(()=>word('הטעינה נעצרה, נסו שוב'));throw e});
   return film}
 // the film waits on its first picture: a jump at the very moment of entering can hang in Safari for many seconds
 function park(){return new Promise(ok=>{if(F.readyState<1)return ok();const go=()=>{if(mode!=='orbit')return ok();F.pause();F.addEventListener('seeked',ok,{once:true});F.currentTime=half};setTimeout(go,120);setTimeout(ok,1500)})}
@@ -184,8 +200,8 @@ async function warm(){tidy().catch(()=>{});if(!orb)orb=await whole(orbU()).catch
 let factT=0,factN=-1;
 const ltr=x=>x.replace(/[\d.]+(?:[×– ]+[\d.]+)+/g,m=>'\u2066'+m+'\u2069');   // 5.30 × 1.10 keeps its order inside Hebrew
 function nextFact(){const e=$('fact'),first=factN<0;factN=(factN+1)%D.facts.length;const[a,b,f]=D.facts[factN];e.classList.remove('show');
-  setTimeout(()=>{if(mode!=='orbit'||!factT)return;e.children[0].textContent=a;e.children[1].textContent=b;
-    $('figs').classList.toggle('four',f.length>3);$('figs').replaceChildren(...f.map(([v,l])=>{const d=document.createElement('div'),x=document.createElement('strong'),y=document.createElement('span');x.textContent=v;y.textContent=l;d.append(x,y);return d}));
+  setTimeout(()=>{if(mode!=='orbit'||!factT)return;e.children[0].textContent=word(a);e.children[1].textContent=word(b);
+    $('figs').classList.toggle('four',f.length>3);$('figs').replaceChildren(...f.map(([v,l])=>{const d=document.createElement('div'),x=document.createElement('strong'),y=document.createElement('span');x.textContent=word(v,f.length>3?'s:':'');y.textContent=word(l);d.append(x,y);return d}));
     $('dots').replaceChildren(...D.facts.map((_,k)=>{const i=document.createElement('i');i.className=k===factN?'on':'';return i}));e.classList.add('show')},first?0:240)}
 function facts(){if(factT)return;factT=setInterval(nextFact,5500);nextFact()}
 $('fact').onclick=()=>{clearInterval(factT);factT=setInterval(nextFact,8000);nextFact()};
@@ -244,7 +260,7 @@ let tipT;function tip(t,ms=5200){const e=$('tip');clearTimeout(tipT);if(t){e.tex
 function enter(at){
   if(mode!=='orbit')return;if(!ready)return void loadFilm().then(()=>enter(at)).catch(()=>{});
   noFacts();setMode('dive');if(!F.played.length)prime(F);
-  const begin=()=>{cut(F,at+half,220,()=>{drop(O);setMode('tour');place(at);if(at)return;tip(matchMedia('(hover:hover)').matches?'גללו בעכבר או משכו את הידית כדי להתקדם. עוזבים, והסיור עוצר':'גללו באצבע או משכו את הידית כדי להתקדם. מרימים אצבע, והסיור עוצר',1e8)})};
+  const begin=()=>{cut(F,at+half,220,()=>{drop(O);setMode('tour');place(at);if(at)return;tip(word(matchMedia('(hover:hover)').matches?'גללו בעכבר או משכו את הידית כדי להתקדם. עוזבים, והסיור עוצר':'גללו באצבע או משכו את הידית כדי להתקדם. מרימים אצבע, והסיור עוצר'),1e8)})};
   // the tour starts where the orbit closes its circle: go there the short way round, forwards or backwards, in about two seconds at most
   const end=D.orbit.n/D.fps,T=end+D.orbit.gap/D.fps,c=O.currentTime,fwd=c<=end?end-c:end-c+T,back=T-fwd;O.loop=false;
   if(at||calm||O.readyState<2||O.paused||Math.min(fwd,back)<.05)return begin();
@@ -263,7 +279,7 @@ const rate=g=>Math.abs(g)<.1?0:Math.sign(g)*(.4+2.1*Math.pow((Math.abs(g)-.1)/.9
 function setGas(g,held){
   gas=Math.abs(g)<.1?0:clamp(g,-1,1);if(gas)scrub=null;const r=$('gas'),travel=r.clientHeight/2-26,y=(held?clamp(g,-1,1):gas);r.classList.toggle('free',!held);
   $('knob').style.transform=`translateY(${-y*travel}px)`;$('knob').textContent=gas?Math.abs(rate(gas)).toFixed(1)+'×':'';r.querySelector('.fill').style.transform=`scaleY(${-y*travel/r.querySelector('.fill').offsetHeight})`;
-  r.setAttribute('aria-valuenow',Math.round(gas*100));r.setAttribute('aria-valuetext',gas?(gas>0?'קדימה ':'אחורה ')+Math.abs(rate(gas)).toFixed(1):'עצירה')
+  r.setAttribute('aria-valuenow',Math.round(gas*100));r.setAttribute('aria-valuetext',gas?word(gas>0?'קדימה':'אחורה')+' '+Math.abs(rate(gas)).toFixed(1):word('עצירה'))
 }
 let pace=0;   // the real speed: follows the lever within a fifth of a second, so lifting the finger stops the film without a jolt
 function motor(dt){const w=rate(gas);pace+=clamp(w-pace,-12*dt,12*dt);if(Math.abs(pace)<.3)pace=w?Math.sign(w)*.3:0;return pace}
@@ -294,9 +310,9 @@ const el=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg'
 function draw(svg,fl,big){
   svg.replaceChildren();svg.setAttribute('viewBox',VB[fl]);
   if(fl===2){el('path',{d:P.site.plot,class:'lot'},svg);el('path',{d:P.site.house,class:'hs'},svg);el('path',{d:P.site.pergola,class:'pg'},svg);el('path',{d:P.site.kitchen,class:'hs'},svg);el('path',{d:P.site.pool,class:'wt'},svg)}
-  for(const id in P.shape)if(P.fl[id]===fl&&fl<2){const e=el('path',{d:P.shape[id],class:'rm','data-z':id},svg);if(big){e.setAttribute('role','button');e.setAttribute('aria-label',P.info[id][0]);e.onclick=()=>jump(id)}}
+  for(const id in P.shape)if(P.fl[id]===fl&&fl<2){const e=el('path',{d:P.shape[id],class:'rm','data-z':id},svg);if(big){e.setAttribute('role','button');e.setAttribute('aria-label',word(P.info[id][0]));e.onclick=()=>jump(id)}}
   if(fl<2){el('path',{d:P.wall[fl],class:'wl'},svg);el('path',{d:P.glass[fl],class:'gl'},svg)}
-  if(big)for(const id in SHORT)if(P.fl[id]===fl)el('text',{x:P.mid[id][0],y:P.mid[id][1]+3},svg).textContent=SHORT[id];
+  if(big)for(const id in SHORT)if(P.fl[id]===fl)el('text',{x:P.mid[id][0],y:P.mid[id][1]+3},svg).textContent=word(SHORT[id],'s:');
   const k=(fl===2?1.75:1)*(big?1:1.45),g=el('g',{class:'me'},svg);el('path',{d:`M0 0L${30*k} ${-15*k}A${33.5*k} ${33.5*k} 0 0 1 ${30*k} ${15*k}Z`},g);el('circle',{r:5.2*k},g);svg.me=g
 }
 const mini=$('map').firstChild,[upS,gfS]=$('plan').querySelectorAll('svg');draw(upS,1,true);draw(gfS,0,true);
@@ -309,14 +325,14 @@ $('map').onclick=openPlan;$('shut').onclick=shutPlan;
 function where(){
   const t=now(),q=clamp(t*4,0,P.track.length/4-1.001),i=Math.floor(q),u=q-i,a=i*4,A=P.track,f=A[a+3];
   const x=A[a]+(A[a+4]-A[a])*u,y=A[a+1]+(A[a+5]-A[a+1])*u,h=A[a+2]+(((A[a+6]-A[a+2])%360+540)%360-180)*u+(mode==='look'?ang:0);
-  if(f!==floor){floor=f;draw(mini,f);$('map').lastChild.textContent=FL[f];zone=null}
+  if(f!==floor){floor=f;draw(mini,f);$('map').lastChild.textContent=word(FL[f]);zone=null}
   const b=VB[f].split(' ').map(Number),m=f===2?10:4,X=clamp(x,b[0]+m,b[0]+b[2]-m),Y=clamp(y,b[1]+m,b[1]+b[3]-m),T=`translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${(-h).toFixed(1)})`;
   mini.me.setAttribute('transform',T);if(planOpen())[gfS,upS].forEach((s,k)=>{s.me.style.display=f===k?'':'none';s.me.setAttribute('transform',T)});
   let z='';for(const[s,id]of P.zones){if(t<s)break;z=id}
   if(z===zone)return;zone=z;S.querySelectorAll('[data-z]').forEach(e=>e.classList.toggle('on',e.dataset.z===z));
   const e=$('info');e.classList.remove('show');clearTimeout(where.t);if(!z)return;
-  where.t=setTimeout(()=>{const[n,v,sub,rows,note]=P.info[z],p=e.children[1];e.children[0].textContent=n;p.firstChild.textContent=ltr(v);p.lastChild.textContent=ltr(sub);
-    e.children[2].textContent=ltr(note);e.children[3].replaceChildren(...rows.flatMap(([k,w])=>{const a=document.createElement('dt'),c=document.createElement('dd');a.textContent=k;c.textContent=ltr(w);return[a,c]}));e.classList.add('show')},180)
+  where.t=setTimeout(()=>{const[n,v,sub,rows,note]=P.info[z],p=e.children[1];e.children[0].textContent=word(n);p.firstChild.textContent=ltr(word(v));p.lastChild.textContent=ltr(word(sub));
+    e.children[2].textContent=ltr(word(note));e.children[3].replaceChildren(...rows.flatMap(([k,w])=>{const a=document.createElement('dt'),c=document.createElement('dd');a.textContent=word(k,'r:');c.textContent=ltr(word(w));return[a,c]}));e.classList.add('show')},180)
 }
 
 /* ---------- every frame ---------- */
@@ -332,7 +348,7 @@ function tick(ts){
       if(scrub!==null){follow(dt);if(scrub>=END-.02)return toOrbit()}
       else{const r=motor(dt);if(r>0&&(t>=END||F.ended)||r<0&&t<=.15)return toOrbit();drive(r);if(r&&!busy)place(now())}
     }
-    const l=near(),b=$('b360');b.classList.toggle('near',!!l);if(l&&b.dataset.n!==l.n){b.dataset.n=l.n;b.textContent='כניסה ל־360° '+l.n}b.tabIndex=l?0:-1;const ahead=l||D.loops.find(x=>x.t>t&&x.t-t<18);if(ahead)load360(D.loops.indexOf(ahead));
+    const l=near(),b=$('b360');b.classList.toggle('near',!!l);if(l&&b.dataset.n!==l.n){b.dataset.n=l.n;b.textContent=word('כניסה ל־360°')+(lang==='he'?' ':' · ')+word(l.n)}b.tabIndex=l?0:-1;const ahead=l||D.loops.find(x=>x.t>t&&x.t-t<18);if(ahead)load360(D.loops.indexOf(ahead));
     let k=0;D.rooms.forEach((x,i)=>{if(t>=(x.h||x.t-1.2))k=i});if(t<D.rooms[0].t-1.2)k=-1;
     if(k!==room){room=k;chips.forEach((c,i)=>c.setAttribute('aria-current',i===k));const c=chips[Math.max(0,k)],L=$('list');L.scrollBy({left:c.getBoundingClientRect().left+c.offsetWidth/2-L.getBoundingClientRect().left-L.clientWidth/2,behavior:calm?'auto':'smooth'})}
     $('bar').firstChild.style.transform=`scaleX(${clamp(t/D.dur,0,1)})`
@@ -383,6 +399,17 @@ addEventListener('load',()=>{
   src(O,orbU(),v=>{if(mode==='orbit')play(v)});addEventListener('pointerdown',()=>{if(mode==='orbit'&&O.paused)play(O)},{once:true});
   // the orbit comes first, then the film
   let on=false;const go=()=>{if(!on){on=true;loadFilm().catch(()=>{})}};O.addEventListener('canplaythrough',go,{once:true});setTimeout(go,3000)});
+/* every fixed text on the page is collected once in Hebrew, then shown in the chosen language */
+const fixed=[],heb=/[\u0590-\u05ff]/;{const w=document.createTreeWalker(S,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(heb.test(n.data)&&!n.parentNode.closest('#say,#lang,svg,#info,#fact,#tip,#b360'))fixed.push([n,n.data,n.parentNode.closest('#list')?'c:':''])}}
+const names=[S,...S.querySelectorAll('[aria-label]')].filter(e=>heb.test(e.getAttribute('aria-label'))&&!e.closest('svg')).map(e=>[e,e.getAttribute('aria-label')]);
+function speak(l,keep){
+  lang=l;if(keep)try{localStorage.lang=l}catch(_){}
+  const H=document.documentElement;H.lang=l;H.dir=l==='he'?'rtl':'ltr';document.title=word('סיור בבית');
+  fixed.forEach(([n,t,k])=>n.data=word(t,k));names.forEach(([e,t])=>e.setAttribute('aria-label',word(t)));$('say').textContent=said();
+  $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  draw(upS,1,true);draw(gfS,0,true);floor=-1;zone='';delete $('b360').dataset.n;setGas(0);if(factT){factN--;nextFact()}
+}
+$('lang').onclick=e=>{const l=e.target.dataset.l;if(l&&l!==lang)speak(l,true)};speak(lang);
 requestAnimationFrame(tick);
 </script>
 </body>
