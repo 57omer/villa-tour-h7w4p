@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #hold{opacity:0}
 .shade{position:absolute;inset:auto 0 0;height:210px;background:linear-gradient(transparent,rgba(20,19,15,.66));pointer-events:none}
 .ui{position:absolute;opacity:0;visibility:hidden;transition:opacity .22s var(--out),transform .22s var(--out),visibility 0s .22s}
-#stage[data-mode=look]{touch-action:none;cursor:grab}
+#stage[data-mode=tour]{touch-action:none}#stage[data-mode=look]{touch-action:none;cursor:grab}
 #credit{left:0;right:0;bottom:calc(12px + var(--sb));text-align:center;font-size:12px;color:rgba(244,241,234,.72);direction:ltr}#credit a{color:inherit;text-decoration:none}
 [data-mode=orbit] .m-orbit,[data-mode=tour] .m-tour,[data-mode=look] .m-look{opacity:1;visibility:visible;transition-delay:0s}
 
@@ -47,14 +47,15 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #list button{flex:none;height:46px;padding:0 13px;font-size:15px;color:rgba(244,241,234,.78);white-space:nowrap}
 #list button[aria-current=true]{color:var(--gold);font-weight:600}
 
-#gas{right:14px;bottom:calc(98px + var(--sb));width:68px;display:flex;flex-direction:column;gap:8px}
-#gas button{position:relative;overflow:hidden;height:62px;border-radius:18px;background:var(--dim);touch-action:none;-webkit-touch-callout:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;line-height:1.2;transition:transform .16s var(--out),background .16s var(--out)}
-#gas .go{height:104px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:600}
-#gas button>*{position:relative}#gas svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.9;fill:none}
-#gas button i{position:absolute;inset:0;background:var(--gold);transform:scaleY(var(--v,0));transform-origin:bottom}#gas .bk i{transform-origin:top}
-#gas button.on{transform:scale(.95)}#gas .st.on{background:var(--gold);color:var(--ink)}
+#gas{right:14px;bottom:calc(98px + var(--sb));width:52px;height:236px;touch-action:none;cursor:grab}
+#gas .rail{position:absolute;inset:0;border-radius:26px;background:var(--dim)}
+#gas .mid{position:absolute;left:14px;right:14px;top:50%;height:1px;background:var(--line)}
+#gas .fill{position:absolute;left:24px;right:24px;top:50%;height:92px;background:var(--gold);transform-origin:top;transform:scaleY(0)}
+#gas svg{position:absolute;left:17px;width:18px;height:18px;stroke:var(--paper);stroke-width:1.8;fill:none;opacity:.7}#gas .up{top:9px}#gas .dn{bottom:9px}
+#knob{direction:ltr;position:absolute;left:4px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+#gas.free #knob,#gas.free .fill{transition:transform .22s var(--out)}
 
-#b360{left:14px;bottom:calc(98px + var(--sb));max-width:calc(100% - 110px);min-height:54px;padding:8px 22px;border-radius:27px;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.25;font-weight:600;transform:scale(.94);opacity:0!important;visibility:hidden!important}
+#b360{left:14px;bottom:calc(98px + var(--sb));max-width:calc(100% - 98px);min-height:54px;padding:8px 22px;border-radius:27px;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.25;font-weight:600;transform:scale(.94);opacity:0!important;visibility:hidden!important}
 #b360.near{opacity:1!important;visibility:visible!important;transform:none;transition-delay:0s}
 [data-mode]:not([data-mode=tour]) #b360{opacity:0!important;visibility:hidden!important}
 #b360:active{transform:scale(.96)}
@@ -65,7 +66,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .pl .rm{fill:rgba(244,241,234,.17);transition:fill .25s}.pl .rm.on{fill:rgba(217,193,154,.62)}.pl .wl{fill:var(--paper);opacity:.86}.pl .gl{fill:none;stroke:#9fc0c4;stroke-width:1.6}
 .pl .lot{fill:none;stroke:var(--line);stroke-width:3}.pl .hs{fill:rgba(244,241,234,.86)}.pl .wt{fill:#8fb0b3}.pl .pg{fill:rgba(244,241,234,.3)}
 .me circle{fill:var(--gold);stroke:var(--ink);stroke-width:1.5}.me path{fill:var(--gold);opacity:.42}
-#info{left:14px;bottom:calc(98px + var(--sb));width:max-content;min-width:176px;max-width:min(262px,calc(100% - 110px));padding:12px 16px 13px;border-radius:14px;background:var(--dim);pointer-events:none;transition:opacity .22s var(--out),transform .3s var(--out),visibility 0s .22s}
+#info{left:14px;bottom:calc(98px + var(--sb));width:max-content;min-width:176px;max-width:min(262px,calc(100% - 98px));padding:12px 16px 13px;border-radius:14px;background:var(--dim);pointer-events:none;transition:opacity .22s var(--out),transform .3s var(--out),visibility 0s .22s}
 #info h2{margin:0;font-size:15px;line-height:1.3;font-weight:600;color:var(--gold)}#info p{margin:2px 0 0;display:flex;align-items:baseline;gap:9px;white-space:nowrap}#info p b{font-size:27px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}#info p span{font-size:14px;color:rgba(244,241,234,.8)}
 #info div{margin-top:5px;font-size:15px;line-height:1.4;text-wrap:pretty}#info dl{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 12px;font-size:14px;line-height:1.35}#info dl:empty{display:none}#info dt{color:rgba(244,241,234,.74)}#info dd{margin:0;font-variant-numeric:tabular-nums}
 #stage #info:not(.show),#tip.show~#info{opacity:0;visibility:hidden}#stage:not([data-mode=look]) #b360.near~#info{transform:translateY(-66px)}
@@ -80,13 +81,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #ring{width:64px;height:64px}#ring circle{fill:none;stroke:var(--line);stroke-width:2}#ring path{fill:var(--gold)}
 #leave{height:52px;padding:0 30px;border-radius:26px;background:var(--paper);color:var(--ink);font-size:17px;font-weight:600}#leave:active{transform:scale(.97)}
 
-#tip{left:20px;right:102px;bottom:calc(196px + var(--sb));padding:12px 16px;border-radius:14px;background:var(--dim);font-size:16px;line-height:1.45;pointer-events:none}#tip.show{opacity:1;visibility:visible;transition-delay:0s}
+#tip{left:20px;right:84px;bottom:calc(196px + var(--sb));padding:12px 16px;border-radius:14px;background:var(--dim);font-size:16px;line-height:1.45;pointer-events:none}#tip.show{opacity:1;visibility:visible;transition-delay:0s}
 #wait{left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--paper);animation:r .8s linear infinite;pointer-events:none}#wait.show{opacity:1;visibility:visible;transition-delay:.35s}
 @keyframes r{to{transform:rotate(1turn)}}
 @media (hover:hover){#enter:hover,#leave:hover,#b360:hover{background:#fff}#list button:hover{color:var(--paper)}}
 @media (max-height:600px){#info dl{display:none}#figs{margin:8px 0}}
-@media (max-height:560px){#gas{bottom:calc(78px + var(--sb));gap:6px}#gas button{height:48px}#gas .go{height:72px}#b360{bottom:calc(78px + var(--sb))}}
-@media (prefers-reduced-motion:reduce){.ui,#gas button{transition-duration:.01s}}
+@media (max-height:560px){#gas{height:170px;bottom:calc(78px + var(--sb))}#gas .fill{height:60px}#b360{bottom:calc(78px + var(--sb))}}
+@media (prefers-reduced-motion:reduce){.ui,#gas.free #knob,#gas.free .fill{transition-duration:.01s}}
 </style>
 <noscript><style>.ui{display:none!important}</style></noscript>
 </head>
@@ -106,10 +107,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 
   <button id="exit" class="ui m-tour">יציאה מהסיור</button>
   <button id="b360" class="ui" tabindex="-1">כניסה ל־360°</button>
-  <div id="gas" class="ui m-tour" role="group" aria-label="נהיגה בסיור">
-    <button class="go" data-p="gas" aria-label="גז: לחיצה ארוכה מתקדמת"><i></i><svg viewBox="0 0 18 18"><path d="M4 11.500l5-5 5 5"/></svg><span>גז</span></button>
-    <button class="st" data-p="brake" aria-label="ברקס: עצירה"><svg viewBox="0 0 18 18"><path d="M5.500 5.500h7v7h-7z"/></svg><span>ברקס</span></button>
-    <button class="bk" data-p="rev" aria-label="אחורה: לחיצה ארוכה חוזרת"><i></i><svg viewBox="0 0 18 18"><path d="M4 6.500l5 5 5-5"/></svg><span>אחורה</span></button>
+  <div id="gas" class="ui m-tour free" role="slider" tabindex="0" aria-label="קצב התקדמות" aria-orientation="vertical" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+    <div class="rail"></div><div class="mid"></div><div class="fill"></div>
+    <svg class="up" viewBox="0 0 18 18"><path d="M4 11l5-5 5 5"/></svg><svg class="dn" viewBox="0 0 18 18"><path d="M4 7l5 5 5-5"/></svg>
+    <div id="knob"></div>
   </div>
   <nav id="rooms" class="ui m-tour" aria-label="מעבר בין חללים"><div id="bar"><i></i></div><div id="list"></div></nav>
 
@@ -128,7 +129,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <script>
 const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),F=$('vf'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),half=.5/D.fps,END=D.dur-.12,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let from=0,mode='orbit',shown=O,busy=0,pedal=null,spd=0,scrub=null,loop=null,loaded=-1,ang=0,want=0,vel=0,leaving=false,shownRate=0;
+let from=0,mode='orbit',shown=O,busy=0,gas=0,scrub=null,loop=null,loaded=-1,ang=0,want=0,vel=0,leaving=false,shownRate=0;
 
 /* ---------- loading ----------
    The whole film arrives before the tour opens, so nothing waits inside it. It is stored in pieces: D.film = [[file,bytes],…]. */
@@ -178,7 +179,7 @@ const whole=u=>fetchAll(u).then(b=>URL.createObjectURL(b));
 const src=async(v,u,then)=>{if(v.dataset.u)return;v.dataset.u=u;const s=await ranged?u:await whole(u).catch(()=>u);if(v.dataset.u!==u)return;v.src=s;v.load();then&&then(v)};
 const drop=v=>{delete v.dataset.u;v.removeAttribute('src');v.load()};
 const play=v=>{const p=v.play();if(p)p.catch(()=>{})};
-const prime=v=>{const p=v.play();if(p)p.then(()=>{if(v!==shown||!spd&&!pedal&&mode!=='go360')v.pause()}).catch(()=>{})};   // iPhone paints nothing before a first play
+const prime=v=>{const p=v.play();if(p)p.then(()=>{if(v!==shown||!gas&&!pace&&mode!=='go360')v.pause()}).catch(()=>{})};   // iPhone paints nothing before a first play
 function freeze(){if(shown.readyState<2)return;const w=shown.videoWidth,h=shown.videoHeight;if(H.width!==w){H.width=w;H.height=h}hc.drawImage(shown,0,0,w,h);H.getAnimations().forEach(a=>a.cancel());H.style.opacity=1}
 function thaw(ms){H.style.opacity=0;if(ms)H.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease'})}
 /* show video v at time t: the old picture stays up until the new frame is really there */
@@ -212,7 +213,7 @@ let tipT;function tip(t,ms=5200){const e=$('tip');clearTimeout(tipT);if(t){e.tex
 function enter(at){
   if(mode!=='orbit')return;if(!ready)return void loadFilm().then(()=>enter(at)).catch(()=>{});
   noFacts();setMode('dive');if(!F.played.length)prime(F);
-  const begin=()=>{cut(F,at+half,220,()=>{drop(O);setMode('tour');place(at);if(at)return;tip('לחצו והחזיקו את הגז כדי להתקדם. אפשר גם לגלול באצבע',1e8)})};
+  const begin=()=>{cut(F,at+half,220,()=>{drop(O);setMode('tour');place(at);if(at)return;tip('גללו באצבע או משכו את הידית כדי להתקדם. מרימים אצבע, והסיור עוצר',1e8)})};
   // the tour starts where the orbit closes its circle: go there the short way round, forwards or backwards, in about two seconds at most
   const end=D.orbit.n/D.fps,T=end+D.orbit.gap/D.fps,c=O.currentTime,fwd=c<=end?end-c:end-c+T,back=T-fwd;O.loop=false;
   if(at||calm||O.readyState<2||O.paused||Math.min(fwd,back)<.05)return begin();
@@ -224,36 +225,31 @@ function enter(at){
     if(!O.seeking){if(p>=1)return begin();seen=ts;O.currentTime=(Math.floor(x*D.fps)+.5)/D.fps}else if(ts-seen>900)return begin();
     requestAnimationFrame(turn)};requestAnimationFrame(turn)
 }
-function toOrbit(){halt();scrollTo(0,0);lastY=0;src(O,orbU());scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>{play(O);park();facts()})}
+function toOrbit(){setGas(0);scrollTo(0,0);lastY=0;src(O,orbU());scrub=null;loop=null;tip('');setMode('orbit');O.loop=true;O.playbackRate=1;cut(O,D.orbit.back,700,()=>{play(O);park();facts()})}
 
-/* ---------- driving: gas, brake, reverse. Nothing moves unless the visitor presses ----------
-   spd = film seconds per second. Held gas speeds up, a released pedal rolls to a stop by itself, the brake stops at once */
-const TOP=2.4,BACK=-1.6,GO=.35;
-function halt(){spd=0;pedal=null;pedals()}
-function pedals(){const g=$('gas');g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===pedal));g.children[0].style.setProperty('--v',Math.max(0,spd/TOP).toFixed(3));g.children[2].style.setProperty('--v',Math.max(0,spd/BACK).toFixed(3))}
-function press(p){if(mode!=='tour')return;pedal=p;scrub=null;tip('');pedals()}
-function motor(dt){
-  const to=(x,a)=>spd<x?Math.min(x,spd+a*dt):Math.max(x,spd-a*dt);
-  if(pedal==='gas')spd=spd<0?to(0,5):to(TOP,.95);
-  else if(pedal==='rev')spd=spd>0?to(0,5):to(BACK,.8);
-  else if(spd)spd=to(0,pedal==='brake'?6:.85);
-  if(pedal==='gas'&&spd>0&&spd<GO)spd=GO;if(pedal==='rev'&&spd<0&&spd>-GO)spd=-GO;
-  if(!pedal&&Math.abs(spd)<.2)spd=0;
-  pedals();return spd}
+/* ---------- pace ---------- */
+const rate=g=>Math.abs(g)<.1?0:Math.sign(g)*(.4+2.1*Math.pow((Math.abs(g)-.1)/.9,1.6));
+function setGas(g,held){
+  gas=Math.abs(g)<.1?0:clamp(g,-1,1);if(gas)scrub=null;const r=$('gas'),travel=r.clientHeight/2-26,y=(held?clamp(g,-1,1):gas);r.classList.toggle('free',!held);
+  $('knob').style.transform=`translateY(${-y*travel}px)`;$('knob').textContent=gas?Math.abs(rate(gas)).toFixed(1)+'×':'';r.querySelector('.fill').style.transform=`scaleY(${-y*travel/r.querySelector('.fill').offsetHeight})`;
+  r.setAttribute('aria-valuenow',Math.round(gas*100));r.setAttribute('aria-valuetext',gas?(gas>0?'קדימה ':'אחורה ')+Math.abs(rate(gas)).toFixed(1):'עצירה')
+}
+let pace=0;   // the real speed: follows the lever within a fifth of a second, so lifting the finger stops the film without a jolt
+function motor(dt){const w=rate(gas);pace+=clamp(w-pace,-12*dt,12*dt);if(Math.abs(pace)<.3)pace=w?Math.sign(w)*.3:0;return pace}
 let bk=null,step=.016;
 function drive(r){   // r: film seconds per second, sign = direction
   if(busy){bk=null;return}
   if(!r){bk=null;if(!shown.paused)shown.pause();return}
   if(r<0){if(!F.paused)F.pause();bk=Math.max(0,(bk??now())+r*step);return paint(Math.floor(bk*D.fps))}   // backwards frame by frame: a full picture every 8 frames keeps it quick
   bk=null;if(shown!==F)return cut(F,now(),0,()=>{F.playbackRate=r;play(F)});
-  if(Math.abs(F.playbackRate-r)>.09||r===TOP&&F.playbackRate!==r)F.playbackRate=r;if(F.paused&&!F.ended)play(F)
+  if(Math.abs(F.playbackRate-r)>.02)F.playbackRate=r;if(F.paused&&!F.ended)play(F)
 }
-function goTo(t){if(mode!=='tour')return;halt();tip('');scrub=null;place(t);cut(F,t+half,320)}
+function goTo(t){if(mode!=='tour')return;setGas(0);tip('');scrub=null;place(t);cut(F,t+half,320)}
 
 /* ---------- 360 ---------- */
 const near=()=>{const t=now();return D.loops.find(l=>t>l.t-4&&t<l.t+2.5)};
 async function load360(k){if(loaded===k)return;loaded=k;const u=D.loops[k].f||`v/360-${k}.mp4`;const s=await whole(u).catch(()=>u);if(loaded!==k)return;if(Q.src.startsWith('blob:'))URL.revokeObjectURL(Q.src);Q.src=s;Q.preload='auto';Q.load();prime(Q)}
-function go360(){const l=near();if(!l||mode!=='tour')return;loop=l;load360(D.loops.indexOf(l));halt();scrub=null;tip('');setMode('go360')}
+function go360(){const l=near();if(!l||mode!=='tour')return;loop=l;load360(D.loops.indexOf(l));setGas(0);scrub=null;tip('');setMode('go360')}
 /* starts 3 degrees off and settles: that small move is what makes an iPhone draw the 360 film */
 function arrive(){ang=want=vel=0;leaving=false;cut(Q,half,180,()=>{setMode('look');ang=3})}
 function lookTime(a){const l=loop,y=l.yaw,n=y.length-1,T=y[n],d=Math.sign(T);let u=((a*d)%360+360)%360/360;if(!l.mono)return u*l.d;u*=Math.abs(T);let i=0;while(i<n-1&&y[i+1]*d<u)i++;const a0=y[i]*d,a1=y[i+1]*d,t0=i*.2,t1=i===n-1?l.d:(i+1)*.2;return t0+(t1-t0)*clamp((u-a0)/(a1-a0||1),0,1)}
@@ -276,7 +272,7 @@ const mini=$('map').firstChild,[upS,gfS]=$('plan').querySelectorAll('svg');draw(
 ['pool','pergola','grill','garden'].forEach(id=>{const b=document.createElement('button');b.textContent=P.info[id][0];b.dataset.z=id;b.onclick=()=>jump(id);$('yard').append(b)});
 let zone='',floor=-1,back0=null;const planOpen=()=>$('plan').classList.contains('open');
 function shutPlan(){$('plan').classList.remove('open');if(back0){back0.focus({preventScroll:true});back0=null}}
-function openPlan(e){if(busy)return;halt();$('plan').classList.add('open');if(e&&e.detail===0){back0=$('map');$('shut').focus({preventScroll:true})}}   // the focus moves only for a keyboard: after a touch Safari would draw a ring
+function openPlan(e){if(busy)return;setGas(0);$('plan').classList.add('open');if(e&&e.detail===0){back0=$('map');$('shut').focus({preventScroll:true})}}   // the focus moves only for a keyboard: after a touch Safari would draw a ring
 function jump(id){shutPlan();if(mode==='look'){loop=null;leaving=false;setMode('tour')}goTo(P.go[id])}
 $('map').onclick=openPlan;$('shut').onclick=shutPlan;
 function where(){
@@ -297,9 +293,10 @@ const chips=D.rooms.map((r,i)=>{const b=document.createElement('button');b.textC
 let last=performance.now();
 function tick(ts){
   requestAnimationFrame(tick);const dt=step=Math.min(.05,(ts-last)/1000);last=ts;if(mode==='tour'||mode==='go360'||mode==='look')where();
+  if(mode!=='tour'||busy||scrub!==null)pace=0;
   if(mode==='tour'){
     const t=now(),y=scrollY;
-    if(Math.abs(y-lastY)>1.5&&!pedal){lastY=y;target=clamp(y/pps,0,END);if(spd)halt();if(scrub===null){scrub=t;tip('')}if(busy)scrub=target}   // the visitor scrolled
+    if(Math.abs(y-lastY)>1.5&&!gh){lastY=y;target=clamp(y/pps,0,END);if(gas)setGas(0);if(scrub===null){scrub=t;tip('')}if(busy)scrub=target}   // the visitor scrolled
     if(!busy){
       if(scrub!==null){follow(dt);if(scrub>=END-.02)return toOrbit()}
       else{const r=motor(dt);if(r>0&&(t>=END||F.ended)||r<0&&t<=.15)return toOrbit();drive(r);if(r&&!busy)place(now())}
@@ -327,16 +324,21 @@ S.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,d
   drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp});
 const up=e=>{if(drag&&e.timeStamp-drag.t>90)vel=0;vel=clamp(vel,-240,240);drag=null};S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
 addEventListener('wheel',e=>{if(mode!=='look')return;e.preventDefault();if(!leaving)want-=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:clamp(e.deltaY,-120,120))*.25},{passive:false});   // only inside 360; elsewhere the page scrolls by itself
-$('gas').querySelectorAll('button').forEach(b=>{
-  b.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();b.pid=e.pointerId;press(b.dataset.p);try{b.setPointerCapture(e.pointerId)}catch(_){}});
-  const off=e=>{if(b.pid!==e.pointerId)return;b.pid=null;if(pedal===b.dataset.p){pedal=null;pedals()}};['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,off));
-  b.addEventListener('contextmenu',e=>e.preventDefault());
-  b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!e.repeat)press(b.dataset.p)}});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){pedal=null;pedals()}})});
-const KEY={ArrowUp:'gas',ArrowDown:'rev',' ':'brake'},letGo=()=>{if(pedal){pedal=null;pedals()}};
-addEventListener('keyup',e=>{if(KEY[e.key]&&pedal===KEY[e.key])letGo()});addEventListener('blur',letGo);document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+const G=$('gas');let gh=null;
+const gval=e=>{const b=G.getBoundingClientRect();return clamp((b.top+b.height/2-e.clientY)/(b.height/2-26),-1,1)};
+G.addEventListener('pointerdown',e=>{if(mode!=='tour')return;gh=1;setGas(gval(e),true);tip('');try{G.setPointerCapture(e.pointerId)}catch(_){}});
+G.addEventListener('pointermove',e=>{if(gh&&mode==='tour')setGas(gval(e),true)});
+// the lever works only under the finger: let go, and it returns to the middle and the film stops
+const gu=()=>{if(gh){gh=null;setGas(0)}};['pointerup','pointercancel','lostpointercapture'].forEach(n=>G.addEventListener(n,gu));addEventListener('blur',gu);document.addEventListener('visibilitychange',()=>{if(document.hidden)gu()});
+G.addEventListener('keyup',()=>setGas(0));G.addEventListener('contextmenu',e=>e.preventDefault());
+// a finger on the picture moves the film by itself, so there is no momentum after it is lifted
+let fy=null;
+S.addEventListener('touchstart',e=>{fy=mode==='tour'&&e.touches.length===1&&!planOpen()&&!e.target.closest('#gas,#list')?{y:e.touches[0].clientY,s:scrollY}:null},{passive:true});
+S.addEventListener('touchmove',e=>{if(!fy||mode!=='tour')return;if(e.cancelable)e.preventDefault();scrollTo(0,fy.s+fy.y-e.touches[0].clientY)},{passive:false});
+const fu=()=>{if(!fy)return;fy=null;if(mode==='tour'&&scrub!==null&&!busy){const t=now();target=clamp(target,t-.3,t+.3);place(target)}};S.addEventListener('touchend',fu);S.addEventListener('touchcancel',fu);
 addEventListener('keydown',e=>{
   if(planOpen()){if(e.key==='Escape')shutPlan();return}
-  if(mode==='tour'){const p=KEY[e.key];if(p&&!(p==='brake'&&e.target.tagName==='BUTTON')){e.preventDefault();if(!e.repeat)press(p)}else if(e.key==='Escape')toOrbit()}
+  if(mode==='tour'){const s={ArrowUp:.6,ArrowDown:-.6}[e.key];if(s&&e.target===G){setGas(s);tip('');e.preventDefault()}else if(e.key==='Escape')toOrbit()}
   else if(mode==='look'){const s={ArrowRight:-25,ArrowLeft:25}[e.key];if(s&&!leaving)want+=s;else if(e.key==='Escape')exit360()}});
 $('enter').onclick=()=>enter(0);$('exit').onclick=()=>{if(!busy)toOrbit()};$('b360').onclick=go360;$('leave').onclick=exit360;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='orbit'&&!calm)play(O)});
