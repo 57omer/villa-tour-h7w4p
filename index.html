@@ -36,6 +36,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #fact b,#fact span{display:block;text-wrap:balance}#fact b{font-size:24px;line-height:1.2;font-weight:600}#fact>span{margin-top:4px;font-size:15px;line-height:1.4;color:rgba(244,241,234,.86)}
 #figs{display:flex;justify-content:center;margin:16px 0 14px}#figs div{flex:1 1 0;max-width:150px;padding:0 6px}#figs div+div{border-right:1px solid var(--line)}
 #figs strong{display:block;font-size:30px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}#figs div span{margin-top:5px;font-size:14px;line-height:1.3}
+#figs.four strong{font-size:20px}#figs.four div{padding:0 3px}#figs.four div span{font-size:13px}
 #dots{display:flex;justify-content:center;gap:6px}#dots i{width:16px;height:2px;background:var(--line);transition:background .2s}#dots i.on{background:var(--gold)}
 [data-mode=orbit] .shade{height:480px;background:linear-gradient(transparent,rgba(20,19,15,.5) 45%,rgba(20,19,15,.78))}
 #enter:not(:disabled):active{transform:translateX(-50%) scale(.97)}
@@ -123,8 +124,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <section id="info" class="ui m-tour m-look" aria-live="polite"><h2></h2><p><b></b><span></span></p><div></div><dl></dl></section>
   <div id="plan" class="ui" role="dialog" aria-modal="true" aria-label="מפת הבית"><header>מפת הבית<button id="shut">סגירה</button></header><h3>קומה עליונה</h3><svg class="pl"></svg><h3>קומת קרקע</h3><svg class="pl"></svg><h3>חוץ</h3><div id="yard"></div></div><div id="wait" class="ui"></div>
 </main>
-<script src="data.js?v=932016c8"></script>
-<script src="plan.js?v=513b8d19"></script>
+<script src="data.js?v=dd6a051d"></script>
+<script src="plan.js?v=61574d45"></script>
 <script>
 const D=window.TOUR,$=i=>document.getElementById(i),S=$('stage'),O=$('vo'),F=$('vf'),Q=$('vq'),H=$('hold'),hc=H.getContext('2d');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),half=.5/D.fps,END=D.dur-.12,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -153,7 +154,7 @@ let factT=0,factN=-1;
 const ltr=x=>x.replace(/[\d.]+(?:[×– ]+[\d.]+)+/g,m=>'\u2066'+m+'\u2069');   // 5.30 × 1.10 keeps its order inside Hebrew
 function nextFact(){const e=$('fact'),first=factN<0;factN=(factN+1)%D.facts.length;const[a,b,f]=D.facts[factN];e.classList.remove('show');
   setTimeout(()=>{if(mode!=='orbit'||!factT)return;e.children[0].textContent=a;e.children[1].textContent=b;
-    $('figs').replaceChildren(...f.map(([v,l])=>{const d=document.createElement('div'),x=document.createElement('strong'),y=document.createElement('span');x.textContent=v;y.textContent=l;d.append(x,y);return d}));
+    $('figs').classList.toggle('four',f.length>3);$('figs').replaceChildren(...f.map(([v,l])=>{const d=document.createElement('div'),x=document.createElement('strong'),y=document.createElement('span');x.textContent=v;y.textContent=l;d.append(x,y);return d}));
     $('dots').replaceChildren(...D.facts.map((_,k)=>{const i=document.createElement('i');i.className=k===factN?'on':'';return i}));e.classList.add('show')},first?0:240)}
 function facts(){if(factT)return;factT=setInterval(nextFact,5500);nextFact()}
 $('fact').onclick=()=>{clearInterval(factT);factT=setInterval(nextFact,8000);nextFact()};
