@@ -88,6 +88,36 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @media (max-height:600px){#info dl{display:none}#figs{margin:8px 0}}
 @media (max-height:560px){#gas{height:170px;bottom:calc(78px + var(--sb))}#gas .fill{height:60px}#b360{bottom:calc(78px + var(--sb))}}
 @media (prefers-reduced-motion:reduce){.ui,#gas.free #knob,#gas.free .fill{transition-duration:.01s}}
+/* ---------- wide screens: the same film, cropped wide, beside a panel with the map, the facts and the rooms ---------- */
+@media (min-width:1000px) and (min-aspect-ratio:5/4){
+#stage,#stage[data-mode=orbit]{--pn:clamp(320px,26vw,430px);--m:28px;--w:calc(var(--pn) - 2*var(--m));width:auto;background:var(--ink)}
+#stage video,#hold{width:calc(100% - var(--pn));inset:0 auto 0 0}
+.shade,[data-mode=orbit] .shade{right:var(--pn);height:150px;background:linear-gradient(transparent,rgba(20,19,15,.4))}[data-mode=orbit] .shade{display:none}
+#fact{left:auto;right:var(--m);width:var(--w);top:var(--m);bottom:150px;display:flex;flex-direction:column;justify-content:center;text-align:right;text-shadow:none}
+#fact b{font-size:32px}#fact>span{margin-top:8px;font-size:17px}
+#figs,#figs.four{display:block;margin:28px 0 26px}#figs div,#figs.four div{max-width:none;padding:13px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--line)}#figs div+div{border-right:0}
+#figs strong{font-size:32px;white-space:nowrap}#figs.four strong{font-size:24px}#figs div span,#figs.four div span{margin:0;font-size:16px;text-align:left}#dots{justify-content:flex-start}
+#enter{left:auto;right:var(--m);width:var(--w);bottom:64px;transform:none}#enter:not(:disabled):active{transform:scale(.98)}
+#credit{left:auto;right:var(--m);width:var(--w);bottom:26px}
+#exit{left:22px;top:22px}
+#map{right:var(--m);top:var(--m);width:var(--w);padding:14px 14px 10px;background:rgba(244,241,234,.07)}#map svg{height:min(24vh,230px)}#map span{margin-top:8px;font-size:14px}
+#rooms{left:auto;right:var(--m);width:var(--w);bottom:var(--m);padding:0}#bar{margin:0 0 10px}
+#list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4px;padding:0;overflow:visible}#list button{height:36px;padding:0;font-size:14px;text-align:right}
+#gas{right:calc(var(--pn) + 22px);bottom:28px}
+#b360{left:28px;bottom:28px}
+#info{left:28px;bottom:28px;max-width:330px}
+#tip{left:auto;right:calc(var(--pn) + 92px);width:300px;bottom:118px}
+#look{right:var(--pn)}#wait{left:calc((100% - var(--pn))/2)}
+#stage[data-mode=look] #info.show{left:28px;top:22px}
+#plan{display:grid;grid-template:auto auto 1fr auto auto/1fr 1fr;gap:10px 40px;padding:28px 48px}#plan header,#plan h3:nth-of-type(3),#yard{grid-column:1/-1}#plan h3:nth-of-type(1){grid-area:2/1}#plan h3:nth-of-type(2){grid-area:2/2}#plan svg{grid-row:3;height:100%}
+}
+@media (min-width:1000px) and (min-aspect-ratio:5/4) and (min-height:800px){
+#info,#stage[data-mode=look] #info.show{left:auto;right:var(--m);top:calc(var(--m) + min(24vh,230px) + 66px);bottom:auto;width:var(--w);max-width:none;padding:0;background:none}
+#stage:not([data-mode=look]) #b360.near~#info{transform:none}[data-mode=look] #info dl{display:grid}[data-mode=look] #info div{display:block}
+#info h2{font-size:18px}#info p b{font-size:32px}#info div{font-size:16px}#info dl{font-size:15px}
+#tip.show~#info.show{opacity:1;visibility:visible}
+}
+@media (hover:hover){#map:hover{background:rgba(244,241,234,.13)}}
 </style>
 <noscript><style>.ui{display:none!important}</style></noscript>
 </head>
@@ -213,7 +243,7 @@ let tipT;function tip(t,ms=5200){const e=$('tip');clearTimeout(tipT);if(t){e.tex
 function enter(at){
   if(mode!=='orbit')return;if(!ready)return void loadFilm().then(()=>enter(at)).catch(()=>{});
   noFacts();setMode('dive');if(!F.played.length)prime(F);
-  const begin=()=>{cut(F,at+half,220,()=>{drop(O);setMode('tour');place(at);if(at)return;tip('גללו באצבע או משכו את הידית כדי להתקדם. מרימים אצבע, והסיור עוצר',1e8)})};
+  const begin=()=>{cut(F,at+half,220,()=>{drop(O);setMode('tour');place(at);if(at)return;tip(matchMedia('(hover:hover)').matches?'גללו בעכבר או משכו את הידית כדי להתקדם. עוזבים, והסיור עוצר':'גללו באצבע או משכו את הידית כדי להתקדם. מרימים אצבע, והסיור עוצר',1e8)})};
   // the tour starts where the orbit closes its circle: go there the short way round, forwards or backwards, in about two seconds at most
   const end=D.orbit.n/D.fps,T=end+D.orbit.gap/D.fps,c=O.currentTime,fwd=c<=end?end-c:end-c+T,back=T-fwd;O.loop=false;
   if(at||calm||O.readyState<2||O.paused||Math.min(fwd,back)<.05)return begin();
