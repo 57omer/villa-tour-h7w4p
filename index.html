@@ -61,6 +61,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #b360:active{transform:scale(.96)}
 
 #exit{left:14px;top:calc(14px + var(--st));height:44px;padding:0 18px;border-radius:22px;background:var(--dim);font-size:15px}
+/* the studio's logo: opens a WhatsApp chat */
+#oby{right:14px;top:calc(14px + var(--st))}#oby img{display:block;width:58px;height:52px;border-radius:12px}#oby>svg{position:absolute;left:-7px;bottom:-18px;width:22px;height:22px;padding:4px;box-sizing:border-box;border-radius:50%;background:#1f8f4e;fill:#fff}#oby:active{transform:scale(.96)}
+[data-mode=tour] #oby{right:auto;left:14px;top:calc(68px + var(--st))}[data-mode=tour] #oby>svg{left:auto;right:-7px}
 #map{right:14px;top:calc(14px + var(--st));width:148px;padding:8px 8px 6px;border-radius:14px;background:var(--dim)}
 #map svg{display:block;width:100%;height:86px}#map span{display:block;margin-top:4px;font-size:13px;line-height:1.3;text-align:center;color:rgba(244,241,234,.86)}#map:active{background:rgba(20,19,15,.78)}
 .pl .rm{fill:rgba(244,241,234,.17);transition:fill .25s}.pl .rm.on{fill:rgba(217,193,154,.62)}.pl .wl{fill:var(--paper);opacity:.86}.pl .gl{fill:none;stroke:#9fc0c4;stroke-width:1.6}
@@ -125,6 +128,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #rooms{left:auto;right:var(--m);width:var(--w);bottom:var(--m);padding:0}#bar{margin:0 0 10px}
 #list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4px;padding:0;overflow:visible}#list button{height:36px;padding:0;font-size:14px;text-align:start}
 #gas{right:calc(var(--pn) + 22px);bottom:28px}
+#oby,[data-mode=tour] #oby{left:auto;right:calc(var(--pn) + 22px);top:22px}#oby img{width:87px;height:78px;border-radius:16px}#oby>svg,[data-mode=tour] #oby>svg{left:-8px;right:auto;width:28px;height:28px;padding:5px;bottom:-21px}
 #b360{left:28px;bottom:28px}
 #info{left:28px;bottom:28px;max-width:330px}
 #tip{left:auto;right:calc(var(--pn) + 92px);width:300px;bottom:118px}
@@ -158,6 +162,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 
   <div id="credit" class="ui m-orbit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
 
+  <a id="oby" class="ui m-orbit m-tour" href="https://wa.me/972523745409" target="_blank" rel="noopener" draggable="false" aria-label="שיחת וואטסאפ עם OBY Studio"><img src="oby.svg" width="58" height="52" alt="" draggable="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01Zm-7.01 15.24c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28Z"/></svg></a>
   <button id="exit" class="ui m-tour">יציאה מהסיור</button>
   <button id="b360" class="ui" tabindex="-1">כניסה ל־360°</button>
   <div id="gas" class="ui m-tour free" role="slider" tabindex="0" aria-label="קצב התקדמות" aria-orientation="vertical" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
@@ -178,7 +183,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <div id="plan" class="ui" role="dialog" aria-modal="true" aria-label="מפת הבית"><header>מפת הבית<button id="shut">סגירה</button></header><h3>קומה עליונה</h3><svg class="pl"></svg><h3>קומת קרקע</h3><svg class="pl"></svg><h3>חוץ</h3><div id="yard"></div></div><div id="wait" class="ui"></div>
 </main>
 <script src="data.js?v=804bd05a"></script>
-<script src="lang.js?v=44ba959d"></script>
+<script src="lang.js?v=d7a4e9ac"></script>
 <script src="plan.js?v=5e1c5414"></script>
 <script>
 /* ---------- language: Hebrew is the source, lang.js holds the other two. One link for everyone: each visit asks while the film loads ---------- */
