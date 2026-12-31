@@ -183,7 +183,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <div id="plan" class="ui" role="dialog" aria-modal="true" aria-label="מפת הבית"><header>מפת הבית<button id="shut">סגירה</button></header><h3>קומה עליונה</h3><svg class="pl"></svg><h3>קומת קרקע</h3><svg class="pl"></svg><h3>חוץ</h3><div id="yard"></div></div><div id="wait" class="ui"></div>
 </main>
 <script src="data.js?v=804bd05a"></script>
-<script src="lang.js?v=d7a4e9ac"></script>
+<script src="lang.js?v=7af4697e"></script>
 <script src="plan.js?v=5e1c5414"></script>
 <script>
 /* ---------- language: Hebrew is the source, lang.js holds the other two. One link for everyone: each visit asks while the film loads ---------- */
@@ -431,6 +431,7 @@ const names=[S,...S.querySelectorAll('[aria-label]')].filter(e=>heb.test(e.getAt
 function speak(l){
   lang=l;
   const H=document.documentElement;H.lang=l;H.dir=l==='he'?'rtl':'ltr';document.title=word('סיור בבית');
+  $('oby').href='https://wa.me/972523745409?text='+encodeURIComponent(word('היי, הגעתי דרך הסיור הווירטואלי בבית ואשמח לפרטים נוספים'));   // the chat opens with a ready message in the visitor's language
   fixed.forEach(([n,t,k])=>n.data=word(t,k));names.forEach(([e,t])=>e.setAttribute('aria-label',word(t)));$('say').textContent=said();
   $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!ask&&b.dataset.l===l));
   draw(upS,1,true);draw(gfS,0,true);floor=-1;zone='';delete $('b360').dataset.n;setGas(0);if(factT){factN--;nextFact()}
